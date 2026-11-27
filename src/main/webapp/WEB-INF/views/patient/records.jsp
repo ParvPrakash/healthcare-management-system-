@@ -50,19 +50,19 @@
                                         <c:if test="${not empty rec.vitalsBloodPressure}">
                                             <div>
                                                 <span style="font-size: 0.76rem; color: var(--text-muted); text-transform: uppercase;">Blood Pressure</span>
-                                                <div style="font-weight: 700; font-size: 1.05rem;"><c:out value="${rec.vitalsBloodPressure}" /> mmHg</div>
+                                                <div style="font-weight: 700; font-size: 1.05rem;"><c:out value="${rec.bloodPressureDisplay}" /></div>
                                             </div>
                                         </c:if>
                                         <c:if test="${not empty rec.vitalsHeartRate}">
                                             <div>
                                                 <span style="font-size: 0.76rem; color: var(--text-muted); text-transform: uppercase;">Heart Rate</span>
-                                                <div style="font-weight: 700; font-size: 1.05rem;"><c:out value="${rec.vitalsHeartRate}" /> BPM</div>
+                                                <div style="font-weight: 700; font-size: 1.05rem;"><c:out value="${rec.heartRateDisplay}" /></div>
                                             </div>
                                         </c:if>
                                         <c:if test="${not empty rec.vitalsTemperature}">
                                             <div>
                                                 <span style="font-size: 0.76rem; color: var(--text-muted); text-transform: uppercase;">Body Temperature</span>
-                                                <div style="font-weight: 700; font-size: 1.05rem;"><c:out value="${rec.vitalsTemperature}" /> °F</div>
+                                                <div style="font-weight: 700; font-size: 1.05rem;"><c:out value="${rec.temperatureDisplay}" /></div>
                                             </div>
                                         </c:if>
                                     </div>

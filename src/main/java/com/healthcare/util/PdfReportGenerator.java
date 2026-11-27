@@ -93,13 +93,13 @@ public final class PdfReportGenerator {
                 addCell(recordTable, record.getDiagnosis() != null ? record.getDiagnosis() : "None", bodyFont, peachLight);
 
                 addCell(recordTable, "Blood Pressure:", boldFont, Color.WHITE);
-                addCell(recordTable, record.getVitalsBloodPressure() != null ? record.getVitalsBloodPressure() : "N/A", bodyFont, Color.WHITE);
+                addCell(recordTable, record.getVitalsBloodPressure() != null ? record.getBloodPressureDisplay() : "N/A", bodyFont, Color.WHITE);
 
                 addCell(recordTable, "Heart Rate:", boldFont, peachLight);
-                addCell(recordTable, record.getVitalsHeartRate() != null ? record.getVitalsHeartRate() + " bpm" : "N/A", bodyFont, peachLight);
+                addCell(recordTable, record.getVitalsHeartRate() != null ? record.getHeartRateDisplay() : "N/A", bodyFont, peachLight);
 
                 addCell(recordTable, "Temperature:", boldFont, Color.WHITE);
-                addCell(recordTable, record.getVitalsTemperature() != null ? record.getVitalsTemperature() + " °F" : "N/A", bodyFont, Color.WHITE);
+                addCell(recordTable, record.getVitalsTemperature() != null ? record.getTemperatureDisplay() : "N/A", bodyFont, Color.WHITE);
 
                 addCell(recordTable, "Prescription:", boldFont, peachLight);
                 addCell(recordTable, record.getPrescription() != null ? record.getPrescription() : "None prescribed", bodyFont, peachLight);

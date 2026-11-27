@@ -125,6 +125,21 @@ public class MedicalRecord {
         this.createdAt = createdAt;
     }
 
+    /** Blood pressure with "mmHg" added only when missing. */
+    public String getBloodPressureDisplay() {
+        return com.healthcare.util.Vitals.withUnit(vitalsBloodPressure, "mmHg");
+    }
+
+    /** Heart rate with "bpm" added only when missing. */
+    public String getHeartRateDisplay() {
+        return com.healthcare.util.Vitals.withUnit(vitalsHeartRate, "bpm");
+    }
+
+    /** Temperature with "°F" added only when missing. */
+    public String getTemperatureDisplay() {
+        return com.healthcare.util.Vitals.withUnit(vitalsTemperature, "°F");
+    }
+
     /** Doctor name with exactly one "Dr." prefix, for display. */
     public String getDoctorDisplayName() {
         return com.healthcare.util.DoctorNames.withTitle(doctorName);
