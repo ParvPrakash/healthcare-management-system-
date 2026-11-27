@@ -161,6 +161,18 @@ public class AppointmentServlet extends BaseServlet {
     }
 
     /**
+     * A medical summary may be read only by its patient, its doctor, or an admin.
+     */
+    static boolean canViewSummary(User viewer, Appointment appointment) {
+        if (viewer == null || appointment == null) return false;
+        return switch (viewer.getRole()) {
+            case ADMIN -> true;
+            case PATIENT -> java.util.Objects.equals(viewer.getId(), appointment.getPatientId());
+            case DOCTOR -> java.util.Objects.equals(viewer.getId(), appointment.getDoctorId());
+        };
+    }
+
+    /**
      * Maps a status submitted from an appointment table to the action that performs it.
      *
      * @return "/appointments/cancel", "/appointments/complete", or null if unsupported
@@ -287,6 +299,16 @@ public class AppointmentServlet extends BaseServlet {
             }
 
             Appointment appointment = appOpt.get();
+            User viewer = getAuthenticatedUser(req);
+            if (viewer == null) {
+                redirect(req, resp, "/login");
+                return;
+            }
+            if (!canViewSummary(viewer, appointment)) {
+                logger.warn("User #{} tried to download summary of appointment #{}", viewer.getId(), id);
+                resp.sendError(HttpServletResponse.SC_FORBIDDEN, "Not your appointment");
+                return;
+            }
             MedicalRecord record = medicalRecordDao.findByAppointmentId(id).orElse(null);
 
             String clinicName = (String) req.getServletContext().getAttribute("CLINIC_NAME");
