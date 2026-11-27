@@ -10,6 +10,10 @@ import org.slf4j.LoggerFactory;
 
 import java.math.BigDecimal;
 import java.sql.*;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -28,6 +32,12 @@ public class DoctorDaoImpl implements DoctorDao {
         doc.setCreatedAt(rs.getTimestamp("created_at"));
         doc.setSpecialization(rs.getString("specialization"));
         doc.setExperience(rs.getInt("experience"));
+        try {
+            doc.setQualifications(rs.getString("qualifications"));
+        } catch (SQLException ignored) {}
+        try {
+            doc.setPhotoUrl(rs.getString("photo_url"));
+        } catch (SQLException ignored) {}
         doc.setConsultationFee(rs.getBigDecimal("consultation_fee"));
         doc.setRoomNumber(rs.getString("room_number"));
         doc.setBio(rs.getString("bio"));
@@ -38,15 +48,54 @@ public class DoctorDaoImpl implements DoctorDao {
         } catch (SQLException ignored) {
             // In case columns are not present in query projection
         }
+        try {
+            String slotStr = rs.getString("next_slot_str");
+            if (slotStr != null && !slotStr.trim().isEmpty()) {
+                doc.setNextAvailableSlot(formatSlotDisplay(slotStr));
+            }
+        } catch (SQLException ignored) {}
         return doc;
     };
 
+    public static String formatSlotDisplay(String slotStr) {
+        if (slotStr == null || slotStr.trim().isEmpty()) {
+            return null;
+        }
+        try {
+            LocalDateTime ldt = LocalDateTime.parse(slotStr.trim().replace(" ", "T"));
+            LocalDate slotDate = ldt.toLocalDate();
+            LocalTime slotTime = ldt.toLocalTime();
+            String timeStr = slotTime.format(DateTimeFormatter.ofPattern("h:mm a"));
+            LocalDate today = LocalDate.now();
+
+            if (slotDate.equals(today)) {
+                return "Today, " + timeStr;
+            } else if (slotDate.equals(today.plusDays(1))) {
+                return "Tomorrow, " + timeStr;
+            } else if (slotDate.isBefore(today.plusDays(7))) {
+                return slotDate.format(DateTimeFormatter.ofPattern("EEE, ")) + timeStr;
+            } else {
+                return slotDate.format(DateTimeFormatter.ofPattern("d MMM, ")) + timeStr;
+            }
+        } catch (Exception e) {
+            return slotStr;
+        }
+    }
+
     private static final String BASE_DOCTOR_SELECT =
-            "SELECT u.*, d.specialization, d.experience, d.consultation_fee, d.room_number, d.bio, " +
-            "COALESCE(AVG(f.rating), 0.0) AS avg_rating, COUNT(f.id) AS total_reviews " +
+            "SELECT u.*, d.specialization, d.experience, d.qualifications, d.photo_url, d.consultation_fee, d.room_number, d.bio, " +
+            "COALESCE(AVG(f.rating), 0.0) AS avg_rating, COUNT(DISTINCT f.id) AS total_reviews, " +
+            "next_slots.earliest_slot AS next_slot_str " +
             "FROM users u " +
             "JOIN doctors d ON u.id = d.id " +
-            "LEFT JOIN feedback f ON d.id = f.doctor_id ";
+            "LEFT JOIN feedback f ON d.id = f.doctor_id " +
+            "LEFT JOIN (" +
+            "    SELECT doctor_id, MIN(CONCAT(slot_date, ' ', start_time)) AS earliest_slot " +
+            "    FROM time_slots " +
+            "    WHERE is_booked = FALSE " +
+            "      AND (slot_date > CURRENT_DATE OR (slot_date = CURRENT_DATE AND start_time >= CURRENT_TIME)) " +
+            "    GROUP BY doctor_id " +
+            ") next_slots ON d.id = next_slots.doctor_id ";
 
     @Override
     public Optional<Doctor> findById(Integer id) throws DatabaseException {
@@ -166,18 +215,21 @@ public class DoctorDaoImpl implements DoctorDao {
 
     @Override
     public void saveDoctorDetails(Doctor doctor) throws DatabaseException {
-        String sql = "INSERT INTO doctors (id, specialization, experience, consultation_fee, room_number, bio) " +
-                "VALUES (?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE " +
+        String sql = "INSERT INTO doctors (id, specialization, experience, qualifications, photo_url, consultation_fee, room_number, bio) " +
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE " +
                 "specialization=VALUES(specialization), experience=VALUES(experience), " +
+                "qualifications=VALUES(qualifications), photo_url=VALUES(photo_url), " +
                 "consultation_fee=VALUES(consultation_fee), room_number=VALUES(room_number), bio=VALUES(bio)";
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, doctor.getId());
             ps.setString(2, doctor.getSpecialization());
             ps.setInt(3, doctor.getExperience());
-            ps.setBigDecimal(4, doctor.getConsultationFee() != null ? doctor.getConsultationFee() : BigDecimal.valueOf(50.00));
-            ps.setString(5, doctor.getRoomNumber());
-            ps.setString(6, doctor.getBio());
+            ps.setString(4, doctor.getQualifications() != null ? doctor.getQualifications() : "MBBS, MD");
+            ps.setString(5, doctor.getPhotoUrl());
+            ps.setBigDecimal(6, doctor.getConsultationFee() != null ? doctor.getConsultationFee() : BigDecimal.valueOf(500.00));
+            ps.setString(7, doctor.getRoomNumber());
+            ps.setString(8, doctor.getBio());
             ps.executeUpdate();
         } catch (SQLException e) {
             logger.error("Error saving doctor details for id {}", doctor.getId(), e);
@@ -187,15 +239,17 @@ public class DoctorDaoImpl implements DoctorDao {
 
     @Override
     public void updateDoctorDetails(Doctor doctor) throws DatabaseException {
-        String sql = "UPDATE doctors SET specialization = ?, experience = ?, consultation_fee = ?, room_number = ?, bio = ? WHERE id = ?";
+        String sql = "UPDATE doctors SET specialization = ?, experience = ?, qualifications = ?, photo_url = ?, consultation_fee = ?, room_number = ?, bio = ? WHERE id = ?";
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, doctor.getSpecialization());
             ps.setInt(2, doctor.getExperience());
-            ps.setBigDecimal(3, doctor.getConsultationFee());
-            ps.setString(4, doctor.getRoomNumber());
-            ps.setString(5, doctor.getBio());
-            ps.setInt(6, doctor.getId());
+            ps.setString(3, doctor.getQualifications() != null ? doctor.getQualifications() : "MBBS, MD");
+            ps.setString(4, doctor.getPhotoUrl());
+            ps.setBigDecimal(5, doctor.getConsultationFee());
+            ps.setString(6, doctor.getRoomNumber());
+            ps.setString(7, doctor.getBio());
+            ps.setInt(8, doctor.getId());
             ps.executeUpdate();
         } catch (SQLException e) {
             logger.error("Error updating doctor details for id {}", doctor.getId(), e);

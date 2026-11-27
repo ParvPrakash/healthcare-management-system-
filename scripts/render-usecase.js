@@ -4,9 +4,9 @@ const path = require('path');
 
 const useCaseMermaid = `flowchart LR
     subgraph Actors ["System Actors"]
-        Admin(("👑 Administrator"))
-        Doctor(("🩺 Doctor"))
-        Patient(("👤 Patient"))
+        Admin(("Administrator"))
+        Doctor(("Doctor"))
+        Patient(("Patient"))
     end
 
     subgraph AdminCases ["Admin Capabilities"]
@@ -126,7 +126,7 @@ const html = `<!DOCTYPE html>
   await page.waitForSelector('#diagram svg', { timeout: 15000 });
 
   const ucEl = await page.$('#diagram');
-  const targetPath = path.join(__dirname, 'docs', 'use-case-diagram.png');
+  const targetPath = path.join(__dirname, '..', 'docs', 'use-case-diagram.png');
   await ucEl.screenshot({ path: targetPath });
   console.log('Generated docs/use-case-diagram.png');
 

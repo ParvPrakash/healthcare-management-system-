@@ -7,8 +7,6 @@
 <c:set var="activeNav" value="booking" scope="request"/>
 <%@ include file="/WEB-INF/views/fragments/head.jspf" %>
 <body>
-    <div class="bg-blob-1"></div>
-    <div class="bg-blob-2"></div>
 
     <div class="app-container">
         <%@ include file="/WEB-INF/views/fragments/sidebar.jspf" %>
@@ -105,7 +103,7 @@
                     <!-- Step 3: Interactive Dynamic Slot Booking Card -->
                     <div class="bento-card col-span-5 reveal-card" style="--i: 1;">
                         <h3 style="margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 10px;">
-                            📅 Reserve Time Slot
+                            Reserve Time Slot
                         </h3>
 
                         <form action="${pageContext.request.contextPath}/appointments/book" method="post" id="bookingForm">

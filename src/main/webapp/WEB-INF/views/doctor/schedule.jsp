@@ -6,8 +6,6 @@
 <c:set var="activeNav" value="schedule" scope="request"/>
 <%@ include file="/WEB-INF/views/fragments/head.jspf" %>
 <body>
-    <div class="bg-blob-1"></div>
-    <div class="bg-blob-2"></div>
 
     <div class="app-container">
         <%@ include file="/WEB-INF/views/fragments/sidebar.jspf" %>
@@ -25,7 +23,7 @@
                         <form action="${pageContext.request.contextPath}/doctor/schedule/generate" method="post" style="display:inline;">
                             <input type="hidden" name="csrfToken" value="${csrfToken}">
                             <button type="submit" class="btn btn-secondary btn-sm">
-                                ⚡ Regenerate Next 14 Days Slots
+                                Regenerate Next 14 Days Slots
                             </button>
                         </form>
                     </div>

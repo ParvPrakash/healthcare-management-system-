@@ -6,8 +6,6 @@
 <c:set var="activeNav" value="settings" scope="request"/>
 <%@ include file="/WEB-INF/views/fragments/head.jspf" %>
 <body>
-    <div class="bg-blob-1"></div>
-    <div class="bg-blob-2"></div>
 
     <div class="app-container">
         <%@ include file="/WEB-INF/views/fragments/sidebar.jspf" %>
@@ -29,7 +27,7 @@
                             <input type="hidden" name="csrfToken" value="${csrfToken}">
 
                             <h3 style="margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 10px;">
-                                🏥 Clinic Identity & Contact
+                                Clinic Identity & Contact
                             </h3>
 
                             <div class="form-group">
@@ -54,7 +52,7 @@
                             </div>
 
                             <h3 style="margin-top: 32px; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 10px;">
-                                ⏱️ Scheduling & Operating Policy
+                                Scheduling & Operating Policy
                             </h3>
 
                             <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;">
@@ -137,7 +135,7 @@
                     <!-- Friend Demo Management Box -->
                     <div class="bento-card col-span-4 reveal-card" style="--i: 2; border-color: var(--peach-300); background: linear-gradient(135deg, var(--surface), var(--peach-50));">
                         <h3 style="margin-bottom: 12px; color: var(--peach-700); font-size: 1.15rem;">
-                            🔄 Demo Data Restore
+                            Demo Data Restore
                         </h3>
                         <p style="font-size: 0.84rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px;">
                             Restore all doctors, sample appointments, medical records, and reset the IP registration limiter back to the initial demo baseline.
@@ -150,10 +148,10 @@
                             </div>
                         </c:if>
 
-                        <form action="${pageContext.request.contextPath}/admin/reset-demo" method="post" onsubmit="return confirm('⚠️ Are you sure you want to restore the demo database? All user test bookings and newly created accounts will be reset to default.');">
+                        <form action="${pageContext.request.contextPath}/admin/reset-demo" method="post" onsubmit="return confirm('Are you sure you want to restore the demo database? All user test bookings and newly created accounts will be reset to default.');">
                             <input type="hidden" name="csrfToken" value="${csrfToken}">
                             <button type="submit" class="btn btn-secondary" style="width: 100%; justify-content: center; border-color: var(--peach-400); color: var(--peach-700);">
-                                ⚡ Reset Demo Database
+                                Reset Demo Database
                             </button>
                         </form>
                     </div>

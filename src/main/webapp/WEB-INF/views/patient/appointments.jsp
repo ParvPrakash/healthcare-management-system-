@@ -7,8 +7,6 @@
 <c:set var="activeNav" value="appointments" scope="request"/>
 <%@ include file="/WEB-INF/views/fragments/head.jspf" %>
 <body>
-    <div class="bg-blob-1"></div>
-    <div class="bg-blob-2"></div>
 
     <div class="app-container">
         <%@ include file="/WEB-INF/views/fragments/sidebar.jspf" %>

@@ -28,12 +28,12 @@ INSERT INTO users (id, name, email, password_hash, role, status) VALUES
 (16, 'Isabella Garcia', 'isabella.g@example.com', '$2a$10$nSk39N8SYPN0CWzAMW5iSujHKgt44Co8mC56fEPJDwEnzR84AHQ6W', 'PATIENT', 'ACTIVE');
 
 -- 2. Insert Doctors Details
-INSERT INTO doctors (id, specialization, experience, consultation_fee, room_number, bio) VALUES
-(2, 'Cardiology', 12, 85.00, 'Suite 301', 'Board-certified cardiologist specializing in preventive cardiology, hypertension, and cardiovascular imaging.'),
-(3, 'Neurology', 15, 110.00, 'Suite 405', 'Senior neurologist with expertise in migraine management, cognitive memory disorders, and stroke rehabilitation.'),
-(4, 'Pediatrics', 8, 65.00, 'Suite 102', 'Caring pediatrician focused on holistic child development, childhood immunization, and pediatric asthma.'),
-(5, 'Orthopedics', 10, 75.00, 'Suite 204', 'Orthopedic specialist in joint preservation, sports injury arthroscopy, and spine rehabilitation.'),
-(6, 'Dermatology', 7, 70.00, 'Suite 108', 'Clinical dermatologist dedicated to acne, eczema management, and non-invasive dermatological procedures.');
+INSERT INTO doctors (id, specialization, experience, qualifications, photo_url, consultation_fee, room_number, bio) VALUES
+(2, 'Cardiology', 12, 'MBBS, MD, FACC', NULL, 850.00, 'Suite 301', 'Board-certified cardiologist specializing in preventive cardiology, hypertension, and cardiovascular imaging.'),
+(3, 'Neurology', 15, 'MBBS, DM (Neurology)', NULL, 1200.00, 'Suite 405', 'Senior neurologist with expertise in migraine management, cognitive memory disorders, and stroke rehabilitation.'),
+(4, 'Pediatrics', 8, 'MBBS, MD (Pediatrics), DCH', NULL, 650.00, 'Suite 102', 'Caring pediatrician focused on holistic child development, childhood immunization, and pediatric asthma.'),
+(5, 'Orthopedics', 10, 'MBBS, MS (Orthopedics)', NULL, 750.00, 'Suite 204', 'Orthopedic specialist in joint preservation, sports injury arthroscopy, and spine rehabilitation.'),
+(6, 'Dermatology', 7, 'MBBS, MD (Dermatology)', NULL, 700.00, 'Suite 108', 'Clinical dermatologist dedicated to acne, eczema management, and non-invasive dermatological procedures.');
 
 -- 3. Insert Patients Details
 INSERT INTO patients (id, age, gender, phone, blood_group, address, emergency_contact) VALUES

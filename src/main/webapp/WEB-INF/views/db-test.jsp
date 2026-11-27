@@ -7,8 +7,6 @@
 <c:set var="activeNav" value="dbtest" scope="request"/>
 <%@ include file="/WEB-INF/views/fragments/head.jspf" %>
 <body>
-    <div class="bg-blob-1"></div>
-    <div class="bg-blob-2"></div>
 
     <div class="app-container">
         <c:choose>
@@ -19,14 +17,10 @@
                 <!-- Standalone Evaluator Sidebar Shell -->
                 <aside class="app-sidebar" id="appSidebar">
                     <a href="${pageContext.request.contextPath}/" class="brand-header">
-                        <div class="brand-icon">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 2v20M2 12h20"></path>
-                            </svg>
-                        </div>
+                        <img src="${pageContext.request.contextPath}/assets/img/logo.svg" alt="CareFirst" width="32" height="32" class="sidebar-logo-img">
                         <div>
                             <div class="brand-title">CareFirst</div>
-                            <div class="brand-sub">Healthcare OS</div>
+                            <div class="brand-sub">Hospital &amp; Clinics</div>
                         </div>
                     </a>
                     <ul class="nav-menu">
@@ -88,7 +82,7 @@
                     <div class="header-actions">
                         <form method="get" action="${pageContext.request.contextPath}/db-test" style="display:inline;">
                             <button type="submit" class="btn btn-primary btn-sm" id="btnRerunDiagnostics">
-                                ↻ Re-run Live Test
+                                Re-run Live Test
                             </button>
                         </form>
                         <a href="${pageContext.request.contextPath}/db-test?format=json" target="_blank" class="btn btn-secondary btn-sm">
@@ -103,7 +97,7 @@
                     <div class="bento-card col-span-3 stat-card reveal-card" style="--i: 0;">
                         <div class="stat-header">
                             <span class="stat-title">Connection Status</span>
-                            <div class="stat-icon">⚡</div>
+                            <div class="stat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
                         </div>
                         <div class="stat-value" style="font-size: 26px; color: ${report.connected ? 'var(--success)' : 'var(--danger)'};">
                             <c:choose>
@@ -120,7 +114,7 @@
                     <div class="bento-card col-span-3 stat-card reveal-card" style="--i: 1;">
                         <div class="stat-header">
                             <span class="stat-title">Database Engine</span>
-                            <div class="stat-icon">🗄️</div>
+                            <div class="stat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
                         </div>
                         <div class="stat-value" style="font-size: 22px;">
                             ${report.databaseProductName}
@@ -134,7 +128,7 @@
                     <div class="bento-card col-span-3 stat-card reveal-card" style="--i: 2;">
                         <div class="stat-header">
                             <span class="stat-title">JDBC Pool (HikariCP)</span>
-                            <div class="stat-icon">🏊</div>
+                            <div class="stat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></div>
                         </div>
                         <div class="stat-value" style="font-size: 22px;">
                             Active & Leased
@@ -148,7 +142,7 @@
                     <div class="bento-card col-span-3 stat-card reveal-card" style="--i: 3;">
                         <div class="stat-header">
                             <span class="stat-title">CRUD Benchmark</span>
-                            <div class="stat-icon">🔄</div>
+                            <div class="stat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></div>
                         </div>
                         <div class="stat-value" style="font-size: 24px; color: ${report.allCrudPassed ? 'var(--success)' : 'var(--danger)'};">
                             <c:choose>
@@ -187,7 +181,7 @@
                                             ${step.operation}
                                         </span>
                                         <span style="font-size:12px; font-weight:600; color:var(--text-muted);">
-                                            ⚡ ${step.durationMs} ms
+                                            ${step.durationMs} ms
                                         </span>
                                     </div>
                                     <div style="font-family:monospace; font-size:11px; color:var(--text-muted); background:var(--surface); padding:8px; border-radius:6px; border:1px solid var(--border); word-break:break-all; margin-bottom:8px;">

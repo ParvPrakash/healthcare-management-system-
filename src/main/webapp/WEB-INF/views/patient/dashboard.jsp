@@ -7,8 +7,6 @@
 <c:set var="activeNav" value="dashboard" scope="request"/>
 <%@ include file="/WEB-INF/views/fragments/head.jspf" %>
 <body>
-    <div class="bg-blob-1"></div>
-    <div class="bg-blob-2"></div>
 
     <div class="app-container">
         <%@ include file="/WEB-INF/views/fragments/sidebar.jspf" %>
@@ -19,7 +17,7 @@
             <main class="content-body">
                 <div class="page-header">
                     <div>
-                        <h1 class="page-title">Hello, <c:out value="${sessionScope.USER.name}" /> 👋</h1>
+                        <h1 class="page-title">Hello, <c:out value="${sessionScope.USER.name}" /></h1>
                         <p class="page-subtitle">Your personalized clinical care dashboard and appointment scheduler</p>
                     </div>
                     <div class="header-actions">
@@ -35,9 +33,7 @@
                         <div class="bento-card col-span-12 reveal-card" style="background: linear-gradient(135deg, var(--surface), var(--peach-50)); border-color: var(--peach-300); margin-bottom: 28px; --i: 0;">
                             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
                                 <div style="display: flex; align-items: center; gap: 20px;">
-                                    <div class="brand-icon" style="width: 52px; height: 52px; font-size: 1.5rem;">
-                                        🩺
-                                    </div>
+                                    <div class="stat-icon" style="width: 52px; height: 52px; background: var(--blue-50); color: var(--blue-600); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
                                     <div>
                                         <div class="chip status-peach" style="margin-bottom: 6px;">Next Confirmed Consultation</div>
                                         <h2 style="font-size: 1.45rem; margin-bottom: 4px;">Dr. <c:out value="${nextAppointment.doctorName}" /></h2>
@@ -68,7 +64,7 @@
                     <div class="bento-card col-span-4 stat-card reveal-card" style="--i: 1;">
                         <div class="stat-header">
                             <span class="stat-title">Total Consultations</span>
-                            <div class="stat-icon">📅</div>
+                            <div class="stat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
                         </div>
                         <div class="stat-value"><span data-counter="${appointments.size()}">0</span></div>
                         <div class="stat-delta positive">Care history entries</div>
@@ -77,7 +73,7 @@
                     <div class="bento-card col-span-4 stat-card reveal-card" style="--i: 2;">
                         <div class="stat-header">
                             <span class="stat-title">Medical Records</span>
-                            <div class="stat-icon">📋</div>
+                            <div class="stat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg></div>
                         </div>
                         <div class="stat-value"><span data-counter="${recentRecords.size()}">0</span></div>
                         <div class="stat-delta positive">EMR reports filed</div>
@@ -86,7 +82,7 @@
                     <div class="bento-card col-span-4 stat-card reveal-card" style="--i: 3;">
                         <div class="stat-header">
                             <span class="stat-title">Profile Status</span>
-                            <div class="stat-icon">👤</div>
+                            <div class="stat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
                         </div>
                         <div class="stat-value" style="font-size: 1.4rem; color: var(--success);">Verified</div>
                         <div class="stat-delta positive"><a href="${pageContext.request.contextPath}/profile" style="color: var(--peach-700);">Edit details &rarr;</a></div>

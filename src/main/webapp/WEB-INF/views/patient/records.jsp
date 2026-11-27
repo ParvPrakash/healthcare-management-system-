@@ -6,8 +6,6 @@
 <c:set var="activeNav" value="records" scope="request"/>
 <%@ include file="/WEB-INF/views/fragments/head.jspf" %>
 <body>
-    <div class="bg-blob-1"></div>
-    <div class="bg-blob-2"></div>
 
     <div class="app-container">
         <%@ include file="/WEB-INF/views/fragments/sidebar.jspf" %>
@@ -23,7 +21,7 @@
                     </div>
                     <div class="header-actions">
                         <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">
-                            🖨️ Print Clinical Summary
+                            Print Clinical Summary
                         </button>
                     </div>
                 </div>
@@ -72,14 +70,14 @@
                                     <!-- Prescription & Notes -->
                                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
                                         <div>
-                                            <h4 style="font-size: 0.95rem; margin-bottom: 8px; color: var(--peach-700);">💊 Prescription & Dosage</h4>
+                                            <h4 style="font-size: 0.95rem; margin-bottom: 8px; color: var(--peach-700);">Prescription & Dosage</h4>
                                             <div style="background: var(--surface); border: 1px solid var(--border); padding: 14px; border-radius: var(--radius-md); font-size: 0.88rem; line-height: 1.6; white-space: pre-line;">
                                                 <c:out value="${rec.prescription}" />
                                             </div>
                                         </div>
 
                                         <div>
-                                            <h4 style="font-size: 0.95rem; margin-bottom: 8px; color: var(--text-muted);">📝 Clinical Notes</h4>
+                                            <h4 style="font-size: 0.95rem; margin-bottom: 8px; color: var(--text-muted);">Clinical Notes</h4>
                                             <div style="background: var(--surface); border: 1px solid var(--border); padding: 14px; border-radius: var(--radius-md); font-size: 0.88rem; line-height: 1.6; color: var(--text-muted); font-style: italic;">
                                                 <c:out value="${not empty rec.notes ? rec.notes : 'No extra notes recorded.'}" />
                                             </div>
@@ -90,7 +88,7 @@
                         </c:when>
                         <c:otherwise>
                             <div class="bento-card col-span-12 reveal-card" style="text-align: center; padding: 48px; --i: 0;">
-                                <div style="font-size: 3rem; margin-bottom: 12px;">📁</div>
+                                <div style="margin-bottom: 12px;"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
                                 <h3 style="margin-bottom: 8px;">No Medical Records Found</h3>
                                 <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 20px;">
                                     Records, test results, and prescriptions written by your doctors during consultations will appear here automatically.

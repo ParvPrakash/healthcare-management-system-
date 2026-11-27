@@ -6,8 +6,6 @@
 <c:set var="activeNav" value="profile" scope="request"/>
 <%@ include file="/WEB-INF/views/fragments/head.jspf" %>
 <body>
-    <div class="bg-blob-1"></div>
-    <div class="bg-blob-2"></div>
 
     <div class="app-container">
         <%@ include file="/WEB-INF/views/fragments/sidebar.jspf" %>
@@ -27,7 +25,7 @@
                     <!-- General Details Form -->
                     <div class="bento-card col-span-7 reveal-card" style="--i: 0;">
                         <h3 style="margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 10px;">
-                            👤 Personal Information
+                            Personal Information
                         </h3>
 
                         <form action="${pageContext.request.contextPath}/profile" method="post">
@@ -101,7 +99,7 @@
                     <!-- Change Password Form -->
                     <div class="bento-card col-span-5 reveal-card" style="--i: 1;">
                         <h3 style="margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 10px;">
-                            🔐 Change Password
+                            Change Password
                         </h3>
 
                         <form action="${pageContext.request.contextPath}/profile/password" method="post">

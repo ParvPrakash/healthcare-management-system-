@@ -7,8 +7,6 @@
 <c:set var="activeNav" value="dashboard" scope="request"/>
 <%@ include file="/WEB-INF/views/fragments/head.jspf" %>
 <body>
-    <div class="bg-blob-1"></div>
-    <div class="bg-blob-2"></div>
 
     <div class="app-container">
         <%@ include file="/WEB-INF/views/fragments/sidebar.jspf" %>
@@ -37,7 +35,7 @@
                     <div class="bento-card col-span-3 stat-card reveal-card" style="--i: 0;">
                         <div class="stat-header">
                             <span class="stat-title">Patients Today</span>
-                            <div class="stat-icon">📅</div>
+                            <div class="stat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
                         </div>
                         <div class="stat-value"><span data-counter="${todayAppointments.size()}">0</span></div>
                         <div class="stat-delta positive">Scheduled consultations</div>
@@ -46,7 +44,7 @@
                     <div class="bento-card col-span-3 stat-card reveal-card" style="--i: 1;">
                         <div class="stat-header">
                             <span class="stat-title">Upcoming Visits</span>
-                            <div class="stat-icon">⏳</div>
+                            <div class="stat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
                         </div>
                         <div class="stat-value"><span data-counter="${upcomingAppointments.size()}">0</span></div>
                         <div class="stat-delta positive">Queue waiting</div>
@@ -55,7 +53,7 @@
                     <div class="bento-card col-span-3 stat-card reveal-card" style="--i: 2;">
                         <div class="stat-header">
                             <span class="stat-title">Average Rating</span>
-                            <div class="stat-icon">★</div>
+                            <div class="stat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
                         </div>
                         <div class="stat-value" style="color: var(--peach-700);"><span data-counter="${avgRating}">0.0</span> / 5.0</div>
                         <div class="stat-delta positive">Based on ${totalReviews} reviews</div>
@@ -64,7 +62,7 @@
                     <div class="bento-card col-span-3 stat-card reveal-card" style="--i: 3;">
                         <div class="stat-header">
                             <span class="stat-title">Feedback Count</span>
-                            <div class="stat-icon">💬</div>
+                            <div class="stat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
                         </div>
                         <div class="stat-value"><span data-counter="${totalReviews}">0</span></div>
                         <div class="stat-delta positive">Verified patient reviews</div>

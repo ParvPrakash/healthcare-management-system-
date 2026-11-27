@@ -8,10 +8,22 @@
     <meta name="context-path" content="${pageContext.request.contextPath}">
     <title><c:out value="${pageTitle != null ? pageTitle : 'CareFirst Healthcare Clinic'}" /></title>
     
-    <!-- Design System Typography & Icons -->
+    <!-- Favicon & Touch Icons -->
+    <link rel="icon" href="${pageContext.request.contextPath}/assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="alternate icon" href="${pageContext.request.contextPath}/assets/img/favicon.ico">
+    <link rel="apple-touch-icon" href="${pageContext.request.contextPath}/assets/img/apple-touch-icon.png">
+    <meta name="theme-color" content="#FFF9F5">
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="${pageTitle != null ? pageTitle : 'CareFirst Health Center — Modern Compassionate Care'}">
+    <meta property="og:description" content="Find the right doctor. Book your visit online with zero wait time.">
+    <meta property="og:image" content="${pageContext.request.contextPath}/assets/img/og-card.png">
+    <meta property="og:type" content="website">
+    
+    <!-- Design System Typography (Open Sans + Roboto + Fraunces for editorial headings/initials) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;600;700&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     
     <!-- Core Styling with Cache Busting -->
     <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/style.css?v=<%= System.currentTimeMillis() %>">

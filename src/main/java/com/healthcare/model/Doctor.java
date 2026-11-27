@@ -12,13 +12,16 @@ import java.util.List;
 public class Doctor extends User {
     private String specialization;
     private int experience;
-    private BigDecimal consultationFee = BigDecimal.valueOf(50.00);
+    private String qualifications = "MBBS, MD";
+    private String photoUrl;
+    private BigDecimal consultationFee = BigDecimal.valueOf(500.00);
     private String roomNumber;
     private String bio;
 
     // Derived/Transient fields for UI display & analytics
     private double averageRating;
     private int totalReviews;
+    private String nextAvailableSlot;
 
     public Doctor() {
         setRole(Role.DOCTOR);
@@ -111,5 +114,72 @@ public class Doctor extends User {
 
     public void setTotalReviews(int totalReviews) {
         this.totalReviews = totalReviews;
+    }
+
+    public int getExperienceYears() {
+        return experience;
+    }
+
+    public String getQualifications() {
+        return qualifications != null ? qualifications : "MBBS, MD";
+    }
+
+    public void setQualifications(String qualifications) {
+        this.qualifications = qualifications;
+    }
+
+    public String getPhotoUrl() {
+        return photoUrl;
+    }
+
+    public void setPhotoUrl(String photoUrl) {
+        this.photoUrl = photoUrl;
+    }
+
+    public String getNextAvailableSlot() {
+        return nextAvailableSlot;
+    }
+
+    public void setNextAvailableSlot(String nextAvailableSlot) {
+        this.nextAvailableSlot = nextAvailableSlot;
+    }
+
+    public boolean isHasNextSlot() {
+        return nextAvailableSlot != null && !nextAvailableSlot.trim().isEmpty();
+    }
+
+    /**
+     * Extracts real doctor initials, correctly ignoring any "Dr." / "Dr " prefix.
+     * e.g., "Dr. Sarah Jenkins" -> "SJ", "Dr. Marcus Vance" -> "MV"
+     */
+    public String getInitials() {
+        String n = getName();
+        if (n == null || n.trim().isEmpty()) return "MD";
+        n = n.trim();
+        if (n.startsWith("Dr.") || n.startsWith("dr.")) {
+            n = n.substring(3).trim();
+        } else if (n.startsWith("Dr ") || n.startsWith("dr ")) {
+            n = n.substring(3).trim();
+        }
+        String[] parts = n.split("\\s+");
+        if (parts.length == 0 || parts[0].isEmpty()) return "MD";
+        if (parts.length == 1) {
+            return parts[0].substring(0, Math.min(2, parts[0].length())).toUpperCase();
+        }
+        return ("" + parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+    }
+
+    /**
+     * Maps specialty to pastel theme for card panel background.
+     */
+    public String getSpecialtyTheme() {
+        if (specialization == null) return "peach";
+        String s = specialization.toLowerCase().trim();
+        if (s.contains("derma")) return "peach";
+        if (s.contains("pediatric")) return "sage";
+        if (s.contains("neuro")) return "slate";
+        if (s.contains("cardio")) return "rose";
+        if (s.contains("ortho")) return "sand";
+        return "peach";
     }
 }

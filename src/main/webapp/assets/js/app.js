@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initNotifications();
     initModals();
     initSlotPicker();
+    initDoctorFilters();
 });
 
 /* --- 1. Theme Management (Light / Dark) --- */
@@ -145,14 +146,17 @@ function initCharts() {
         const rawJson = scriptEl.textContent;
         const data = JSON.parse(rawJson);
 
-        // Common Chart styling palette
+        // Hospital Trust Chart styling palette (blue series + peach accent + sage/slate)
         const colors = {
-            peach: '#E8906B',
-            peachSoft: 'rgba(232, 144, 107, 0.25)',
-            sage: '#7FA88B',
-            dustyRose: '#D9A0A0',
-            sand: '#D9A55C',
-            slate: '#8FA9C4'
+            blue600: '#2A64A0',
+            blue400: '#5E9BD0',
+            blue200: '#C7DDF0',
+            blueSoft: 'rgba(42, 100, 160, 0.15)',
+            peach400: '#F5A57A',
+            peachSoft: 'rgba(245, 165, 122, 0.25)',
+            sage: '#3F8F6B',
+            slate: '#8DA0B2',
+            sand: '#C98A2E'
         };
 
         // 1. Appointments per Day (Area Chart)
@@ -168,11 +172,11 @@ function initCharts() {
                     datasets: [{
                         label: 'Appointments',
                         data: values,
-                        borderColor: colors.peach,
-                        backgroundColor: colors.peachSoft,
+                        borderColor: colors.blue600,
+                        backgroundColor: colors.blueSoft,
                         fill: true,
                         tension: 0.35,
-                        pointBackgroundColor: colors.peach,
+                        pointBackgroundColor: colors.blue600,
                         pointRadius: 4
                     }]
                 },
@@ -181,7 +185,7 @@ function initCharts() {
                     maintainAspectRatio: false,
                     plugins: { legend: { display: false } },
                     scales: {
-                        y: { beginAtZero: true, grid: { color: 'rgba(243, 227, 216, 0.6)' } },
+                        y: { beginAtZero: true, grid: { color: 'rgba(226, 235, 243, 0.8)' } },
                         x: { grid: { display: false } }
                     }
                 }
@@ -200,7 +204,7 @@ function initCharts() {
                     labels: labels,
                     datasets: [{
                         data: values,
-                        backgroundColor: [colors.sand, colors.sage, colors.slate, colors.dustyRose, colors.peach]
+                        backgroundColor: [colors.blue600, colors.peach400, colors.sage, colors.slate, colors.sand]
                     }]
                 },
                 options: {
@@ -227,7 +231,7 @@ function initCharts() {
                     datasets: [{
                         label: 'Completed Consultations',
                         data: values,
-                        backgroundColor: colors.sage,
+                        backgroundColor: colors.blue600,
                         borderRadius: 8
                     }]
                 },
@@ -236,7 +240,7 @@ function initCharts() {
                     maintainAspectRatio: false,
                     plugins: { legend: { display: false } },
                     scales: {
-                        y: { beginAtZero: true, grid: { color: 'rgba(243, 227, 216, 0.6)' } },
+                        y: { beginAtZero: true, grid: { color: 'rgba(226, 235, 243, 0.8)' } },
                         x: { grid: { display: false } }
                     }
                 }
@@ -381,3 +385,302 @@ function getContextPath() {
     const meta = document.querySelector('meta[name="context-path"]');
     return meta ? meta.getAttribute('content') : '';
 }
+
+/* --- 9. Doctor Cards Filter & Sliding Indicator --- */
+function initDoctorFilters() {
+    const filterWrap = document.getElementById('docFilterWrap');
+    const slider = document.getElementById('docFilterSlider');
+    const pills = document.querySelectorAll('.doc-filter-pill');
+    const cards = document.querySelectorAll('.doctor-portrait-grid .doc-card');
+
+    if (!filterWrap || !slider || pills.length === 0) return;
+
+    function updateSlider(activePill) {
+        if (!activePill) return;
+        const wrapRect = filterWrap.getBoundingClientRect();
+        const pillRect = activePill.getBoundingClientRect();
+        const left = pillRect.left - wrapRect.left + filterWrap.scrollLeft;
+        const width = pillRect.width;
+
+        slider.style.transform = `translateX(${left}px)`;
+        slider.style.width = `${width}px`;
+    }
+
+    // Set initial position of slider
+    const initialActive = filterWrap.querySelector('.doc-filter-pill.active') || pills[0];
+    if (initialActive) {
+        // Run after fonts/layout calculation
+        requestAnimationFrame(() => updateSlider(initialActive));
+        // Retry shortly after to ensure accurate font metrics
+        setTimeout(() => updateSlider(initialActive), 80);
+    }
+
+    // On window resize, keep slider aligned
+    window.addEventListener('resize', () => {
+        const currentActive = filterWrap.querySelector('.doc-filter-pill.active');
+        if (currentActive) updateSlider(currentActive);
+    }, { passive: true });
+
+    // Handle pill click
+    pills.forEach(pill => {
+        pill.addEventListener('click', () => {
+            if (pill.classList.contains('active')) return;
+
+            pills.forEach(p => {
+                p.classList.remove('active');
+                p.setAttribute('aria-selected', 'false');
+            });
+            pill.classList.add('active');
+            pill.setAttribute('aria-selected', 'true');
+            updateSlider(pill);
+
+            const filterValue = (pill.getAttribute('data-filter') || 'all').toLowerCase();
+
+            // Filter cards with smooth fade & scale animation
+            let visibleIndex = 0;
+            cards.forEach(card => {
+                const cardSpecialty = (card.getAttribute('data-specialty') || '').toLowerCase();
+                const isMoreTile = card.classList.contains('doc-card-more');
+
+                const matches = (filterValue === 'all') ||
+                    (cardSpecialty.includes(filterValue)) ||
+                    (isMoreTile && filterValue === 'all');
+
+                if (matches) {
+                    card.classList.remove('is-filtered-out');
+                    card.style.setProperty('--i', visibleIndex);
+                    visibleIndex++;
+                    // Trigger animation
+                    card.classList.remove('is-animating-in');
+                    void card.offsetWidth; // Force reflow
+                    card.classList.add('is-animating-in');
+                } else {
+                    card.classList.add('is-filtered-out');
+                    card.classList.remove('is-animating-in');
+                }
+            });
+        });
+    });
+
+    // IntersectionObserver for cards on scroll
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-in-view');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        cards.forEach(c => observer.observe(c));
+    }
+}
+cards.forEach(c => observer.observe(c));
+    }
+}
+
+/* --- 10. FDHS-Grade Hero "Find Care" Console Search & Filter --- */
+function initHeroFindCare() {
+    const form = document.getElementById('heroFindCareForm');
+    const searchInput = document.getElementById('heroSearchInput');
+    const specialtySelect = document.getElementById('heroSpecialtySelect');
+    const topicTags = document.querySelectorAll('.trending-topics .topic-tag');
+    const cards = document.querySelectorAll('.doctor-portrait-grid .doc-card');
+    const pills = document.querySelectorAll('.doc-filter-pill');
+
+    function applyFilter(specialtyVal, keyword) {
+        const spec = (specialtyVal || 'all').toLowerCase().trim();
+        const kw = (keyword || '').toLowerCase().trim();
+
+        // 1. Sync matching filter pill if exists
+        pills.forEach(pill => {
+            const pillFilter = (pill.getAttribute('data-filter') || '').toLowerCase();
+            const matchesPill = (spec === 'all' && pillFilter === 'all') || (pillFilter === spec);
+            pill.classList.toggle('active', matchesPill);
+            pill.setAttribute('aria-selected', matchesPill ? 'true' : 'false');
+        });
+
+        const filterWrap = document.getElementById('docFilterWrap');
+        const slider = document.getElementById('docFilterSlider');
+        const activePill = filterWrap ? filterWrap.querySelector('.doc-filter-pill.active') : null;
+        if (filterWrap && slider && activePill) {
+            const wrapRect = filterWrap.getBoundingClientRect();
+            const pillRect = activePill.getBoundingClientRect();
+            slider.style.transform = `translateX(${pillRect.left - wrapRect.left + filterWrap.scrollLeft}px)`;
+            slider.style.width = `${pillRect.width}px`;
+        }
+
+        // 2. Filter doctor cards
+        let visibleCount = 0;
+        cards.forEach(card => {
+            const cardSpecialty = (card.getAttribute('data-specialty') || '').toLowerCase();
+            const cardName = (card.querySelector('.doc-info-name')?.textContent || '').toLowerCase();
+            const cardDesc = (card.querySelector('.doc-info-desc')?.textContent || '').toLowerCase();
+            const isMoreTile = card.classList.contains('doc-card-more');
+
+            const matchesSpec = (spec === 'all') || cardSpecialty.includes(spec);
+            const matchesKw = !kw || cardName.includes(kw) || cardSpecialty.includes(kw) || cardDesc.includes(kw);
+
+            const isVisible = (matchesSpec && matchesKw) || (isMoreTile && spec === 'all' && !kw);
+
+            if (isVisible) {
+                card.classList.remove('is-filtered-out');
+                card.style.setProperty('--i', visibleCount);
+                visibleCount++;
+                card.classList.remove('is-animating-in');
+                void card.offsetWidth;
+                card.classList.add('is-animating-in');
+            } else {
+                card.classList.add('is-filtered-out');
+                card.classList.remove('is-animating-in');
+            }
+        });
+
+        // 3. Smooth scroll down to specialists section
+        const targetSection = document.getElementById('specialistsSection');
+        if (targetSection) {
+            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const keyword = searchInput ? searchInput.value : '';
+            const specialty = specialtySelect ? specialtySelect.value : 'all';
+            applyFilter(specialty, keyword);
+        });
+    }
+
+    topicTags.forEach(tag => {
+        tag.addEventListener('click', () => {
+            const tagSpec = tag.getAttribute('data-tag') || 'all';
+            if (specialtySelect) specialtySelect.value = tagSpec;
+            if (searchInput) searchInput.value = '';
+            applyFilter(tagSpec, '');
+        });
+    });
+}
+
+/* --- 11. Patient Reviews Carousel --- */
+function initReviewsCarousel() {
+    const track = document.getElementById('reviewsTrack');
+    const prevBtn = document.getElementById('reviewsPrevBtn');
+    const nextBtn = document.getElementById('reviewsNextBtn');
+    const dots = document.querySelectorAll('#reviewsDots .carousel-dot');
+    const slides = document.querySelectorAll('#reviewsTrack .carousel-slide');
+
+    if (!track || slides.length === 0) return;
+
+    let currentIndex = 0;
+    const total = slides.length;
+    let autoPlayTimer = null;
+
+    function goToSlide(index) {
+        currentIndex = (index + total) % total;
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+        dots.forEach((dot, idx) => {
+            const isActive = idx === currentIndex;
+            dot.classList.toggle('active', isActive);
+            dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+    }
+
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+            goToSlide(currentIndex - 1);
+            resetAutoPlay();
+        });
+    }
+
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            goToSlide(currentIndex + 1);
+            resetAutoPlay();
+        });
+    }
+
+    dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+            const targetIndex = parseInt(dot.getAttribute('data-index') || '0', 10);
+            goToSlide(targetIndex);
+            resetAutoPlay();
+        });
+    });
+
+    // Touch swipe support
+    let startX = 0;
+    let currentX = 0;
+    track.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+        stopAutoPlay();
+    }, { passive: true });
+
+    track.addEventListener('touchmove', (e) => {
+        currentX = e.touches[0].clientX;
+    }, { passive: true });
+
+    track.addEventListener('touchend', () => {
+        const diff = startX - currentX;
+        if (Math.abs(diff) > 50) {
+            if (diff > 0) {
+                goToSlide(currentIndex + 1); // Swiped left -> next
+            } else {
+                goToSlide(currentIndex - 1); // Swiped right -> prev
+            }
+        }
+        startAutoPlay();
+    });
+
+    // Auto-advance
+    function startAutoPlay() {
+        stopAutoPlay();
+        autoPlayTimer = setInterval(() => {
+            goToSlide(currentIndex + 1);
+        }, 5500);
+    }
+
+    function stopAutoPlay() {
+        if (autoPlayTimer) {
+            clearInterval(autoPlayTimer);
+            autoPlayTimer = null;
+        }
+    }
+
+    function resetAutoPlay() {
+        stopAutoPlay();
+        startAutoPlay();
+    }
+
+    const container = track.closest('.carousel-container');
+    if (container) {
+        container.addEventListener('mouseenter', stopAutoPlay);
+        container.addEventListener('mouseleave', startAutoPlay);
+    }
+
+    startAutoPlay();
+}
+
+/* --- 12. Mobile Navbar Toggle --- */
+function initMobileNav() {
+    const toggleBtn = document.getElementById('mobileNavToggle');
+    const navLinks = document.getElementById('landingNavLinks');
+
+    if (!toggleBtn || !navLinks) return;
+
+    toggleBtn.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('open');
+        toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    // Close when clicking nav link
+    navLinks.querySelectorAll('.landing-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+        });
+    });
+}
+

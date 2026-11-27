@@ -103,7 +103,12 @@ def build_presentation():
     set_slide_background(s1, prs)
 
     card1 = add_card(s1, Inches(1.2), Inches(1.0), Inches(10.933), Inches(5.5), SURFACE_COLOR)
-    tb1 = s1.shapes.add_textbox(Inches(1.6), Inches(1.4), Inches(10.133), Inches(4.7))
+    
+    logo_file = os.path.join(os.path.abspath("src/main/webapp/assets/img"), "apple-touch-icon.png")
+    if os.path.exists(logo_file):
+        s1.shapes.add_picture(logo_file, Inches(1.6), Inches(1.3), Inches(0.85), Inches(0.85))
+
+    tb1 = s1.shapes.add_textbox(Inches(2.6), Inches(1.3), Inches(9.1), Inches(4.8))
     tf1 = tb1.text_frame
     tf1.word_wrap = True
 
@@ -113,12 +118,12 @@ def build_presentation():
     p.font.size = Pt(13)
     p.font.bold = True
     p.font.color.rgb = PEACH_DARK
-    p.space_after = Pt(14)
+    p.space_after = Pt(12)
 
     p = tf1.add_paragraph()
-    p.text = "Online Healthcare Management System"
+    p.text = "Online Healthcare Management System (CareFirst)"
     p.font.name = "Georgia"
-    p.font.size = Pt(32)
+    p.font.size = Pt(30)
     p.font.bold = True
     p.font.color.rgb = TEXT_MAIN
     p.space_after = Pt(8)
@@ -126,9 +131,9 @@ def build_presentation():
     p = tf1.add_paragraph()
     p.text = "Enterprise Java Web Architecture (Jakarta Servlet 6.0 + JSP 3.1 + JDBC + MySQL 8.0)"
     p.font.name = "Arial"
-    p.font.size = Pt(16)
+    p.font.size = Pt(15)
     p.font.color.rgb = PEACH_DARK
-    p.space_after = Pt(28)
+    p.space_after = Pt(26)
 
     p = tf1.add_paragraph()
     p.text = "Presenter: Deepanshu (Lead Developer & System Architect)"
@@ -192,21 +197,21 @@ def build_presentation():
 
     # 3 Cards for Admin, Doctor, Patient
     roles = [
-        ("👑 Administrator", [
+        ("Administrator", [
             "Central clinic user and doctor registry",
             "Real-time operational throughput KPI cards",
             "Immutable audit security log monitoring",
             "System settings configuration & demo reset",
             "Live JDBC database connectivity diagnostics"
         ], Inches(0.8)),
-        ("🩺 Consulting Doctor", [
+        ("Consulting Doctor", [
             "Weekly recurring availability roster manager",
             "Daily appointment queue & triage status",
             "EHR medical diagnosis and prescription entry",
             "Patient historical clinical chart inspection",
             "Star rating feedback review tracking"
         ], Inches(4.8)),
-        ("👤 Registered Patient", [
+        ("Registered Patient", [
             "Self-service account registration with BCrypt",
             "Specialist directory search & filter catalog",
             "Real-time slot reservation with locking",
@@ -230,12 +235,12 @@ def build_presentation():
     add_header(s4, "Enterprise Technology Stack & Engineering Rationale")
 
     stack_items = [
-        ("☕ Core Java 17 LTS", "Modern language features (Records, pattern matching, strong typing, multithreading primitives), memory safety, and high server-side execution performance."),
-        ("⚙️ Jakarta Servlet 6.0", "Provides predictable low-overhead HTTP lifecycle control (init, service, destroy), clean request dispatching, and extensible Filter interceptor chains."),
-        ("🎨 Jakarta JSP 3.1 & JSTL 3.0", "Declarative server-side view rendering, dynamic templating, automatic XSS HTML escaping, and separation of UI markup from backend logic."),
-        ("🏊 JDBC & HikariCP 5.1", "Enterprise connection pooling managing leased connections; eliminates connection leak hazards with 100% PreparedStatement injection defense."),
-        ("🗄️ MySQL 8.0+ / 9.x (InnoDB)", "ACID-compliant relational persistence, foreign key cascades, transaction isolation, and B-Tree indexing on high-frequency lookup columns."),
-        ("🚀 Embedded Tomcat 10.1", "Enables zero-configuration, 1-command local execution (mvn compile exec:java) while maintaining standard production WAR deployment portability.")
+        ("Core Java 17 LTS", "Modern language features (Records, pattern matching, strong typing, multithreading primitives), memory safety, and high server-side execution performance."),
+        ("Jakarta Servlet 6.0", "Provides predictable low-overhead HTTP lifecycle control (init, service, destroy), clean request dispatching, and extensible Filter interceptor chains."),
+        ("Jakarta JSP 3.1 & JSTL 3.0", "Declarative server-side view rendering, dynamic templating, automatic XSS HTML escaping, and separation of UI markup from backend logic."),
+        ("JDBC & HikariCP 5.1", "Enterprise connection pooling managing leased connections; eliminates connection leak hazards with 100% PreparedStatement injection defense."),
+        ("MySQL 8.0+ / 9.x (InnoDB)", "ACID-compliant relational persistence, foreign key cascades, transaction isolation, and B-Tree indexing on high-frequency lookup columns."),
+        ("Embedded Tomcat 10.1", "Enables zero-configuration, 1-command local execution (mvn compile exec:java) while maintaining standard production WAR deployment portability.")
     ]
 
     for i, (tech, reason) in enumerate(stack_items):
@@ -314,7 +319,7 @@ def build_presentation():
     ]
     for item in pkg_tree:
         pi = tf6_l.add_paragraph()
-        pi.text = "📁 " + item
+        pi.text = "" + item
         pi.font.name = "Arial"
         pi.font.size = Pt(11)
         pi.font.color.rgb = TEXT_MAIN
@@ -481,7 +486,7 @@ def build_presentation():
     # =========================================================================
     s12 = prs.slides.add_slide(blank_layout)
     set_slide_background(s12, prs)
-    add_header(s12, "Design System Architecture: Warm Peach Aesthetic")
+    add_header(s12, "Design System Architecture: Clinical Hospital Aesthetic")
 
     # Tokens card
     add_card(s12, Inches(0.8), Inches(1.6), Inches(5.6), Inches(5.3))
@@ -489,11 +494,11 @@ def build_presentation():
     tf12_l = tb12_l.text_frame
     tf12_l.word_wrap = True
     add_bullet_list(tf12_l, [
-        "Warm Palette Tokens: Curated HSL colors (--bg: #FFFBF8, --peach-500: #E8906B, --text: #3A2B25); zero harsh neon tones.",
-        "Typography Hierarchy: Fraunces (refined modern editorial serif) for headings + Plus Jakarta Sans for high-legibility body UI.",
-        "Bento Grid Component System: Modular card spans (col-span-3, col-span-6) supporting animated KPI counters and activity streams.",
-        "Micro-Interactions: Smooth cubic-bezier transitions, soft atmospheric background blur blobs, and tactile button hover states.",
-        "Dark Mode Infrastructure: Full [data-theme='dark'] CSS variable token overrides for eye-friendly low-light clinical environments."
+        "Hospital Palette Tokens: Peach-white canvas (--bg: #FFF9F5), pure white cards, trust blue structure (--blue-600: #2A64A0), soft peach warmth accents.",
+        "Typography Hierarchy: Fraunces (refined editorial serif) for headings + Open Sans / Plus Jakarta Sans for high-legibility clinical UI.",
+        "Bento Grid Component System: Modular card spans (col-span-3, col-span-6) supporting live DB stats and consultation queues.",
+        "Micro-Interactions: Hairline borders, soft cool-tinted shadows, tighter radii, zero neon glow, zero decorative blurred blobs.",
+        "Dark Mode Infrastructure: Deep navy [data-theme='dark'] CSS variable token overrides for eye-friendly low-light clinical environments."
     ], title="Design Principles & Tokens", bullet_size=12)
 
     # Right Card: Component Library
@@ -657,9 +662,9 @@ def build_presentation():
     p.space_after = Pt(10)
 
     creds = [
-        ("👑 Administrator", "admin@carefirst.com", "Admin@123", "User management, analytics, audit logs, settings, /db-test"),
-        ("🩺 Doctor", "doctor.sarah@carefirst.com", "Doctor@123", "Schedule planner, appointment queue, EHR records, feedback"),
-        ("👤 Patient", "john.doe@example.com", "Patient@123", "Specialist doctor catalog, live slot booking, prescriptions")
+        ("Administrator", "admin@carefirst.com", "Admin@123", "User management, analytics, audit logs, settings, /db-test"),
+        ("Doctor", "doctor.sarah@carefirst.com", "Doctor@123", "Schedule planner, appointment queue, EHR records, feedback"),
+        ("Patient", "john.doe@example.com", "Patient@123", "Specialist doctor catalog, live slot booking, prescriptions")
     ]
 
     for role_name, em, pw, desc in creds:
@@ -742,6 +747,9 @@ def build_pdf():
         # Embed respective graphic if exists
         img_to_embed = None
         if idx == 0:
+            logo_img = os.path.join(os.path.abspath("src/main/webapp/assets/img"), "apple-touch-icon.png")
+            if os.path.exists(logo_img):
+                c.drawImage(logo_img, width - 110, height - 120, width=54, height=54, preserveAspectRatio=True, mask='auto')
             c.setFillColor(colors.HexColor("#C96F4A"))
             c.setFont("Helvetica-Bold", 13)
             c.drawString(50, height - 130, "Online Healthcare Management System (CareFirst)")
@@ -797,9 +805,9 @@ def build_pdf():
                 ]
             elif idx == 2:
                 lines = [
-                    "• 👑 Administrator: User and doctor management, analytics KPIs, audit logs, system settings, DB diagnostics.",
-                    "• 🩺 Doctor: Weekly recurring availability scheduler, patient appointment queue, EHR records & prescriptions.",
-                    "• 👤 Patient: Specialist doctor catalog, live slot booking with concurrency lock, prescription and history review."
+                    "• Administrator: User and doctor management, analytics KPIs, audit logs, system settings, DB diagnostics.",
+                    "• Doctor: Weekly recurring availability scheduler, patient appointment queue, EHR records & prescriptions.",
+                    "• Patient: Specialist doctor catalog, live slot booking with concurrency lock, prescription and history review."
                 ]
             elif idx == 3:
                 lines = [

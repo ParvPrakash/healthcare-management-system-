@@ -1,4 +1,12 @@
-# CareFirst — Online Healthcare Management System
+<p align="center">
+  <img src="src/main/webapp/assets/img/logo.svg" alt="CareFirst Hospital Logo" width="72" height="72">
+  <br>
+  <strong>CareFirst Hospital &amp; Clinics</strong>
+  <br>
+  <em>Next-Generation Clinical Healthcare Information &amp; Outpatient Management System</em>
+</p>
+
+# CareFirst — Online Hospital Management System
 
 [![Java 17](https://img.shields.io/badge/Java-17%20LTS-orange.svg)](https://openjdk.org/projects/jdk/17/)
 [![Jakarta EE](https://img.shields.io/badge/Jakarta%20EE-10%20(Servlet%206%20%2B%20JSP%203.1)-red.svg)](https://jakarta.ee/)
@@ -7,12 +15,12 @@
 [![Build](https://img.shields.io/badge/Maven-Build%20Clean%20(Zero%20Warnings)-success.svg)](https://maven.apache.org/)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-> **Enterprise-grade, full-featured Healthcare Information Management System built strictly with 100% Java** (Jakarta Servlet 6.0, JSP 3.1, JSTL 3.0, raw JDBC with HikariCP, and MySQL 8.0+).  
-> Designed following **strict MVC layered architecture**, **Third Normal Form (3NF) relational design**, **concurrency-safe ReentrantLock slot reservation**, and a **warm white-peach design system** responsive across 375px mobile, tablet, and desktop viewports.
+> **Enterprise-grade, full-featured Healthcare Information Management System built strictly with 100% Java** (Jakarta Servlet 6.0, JSP 3.1, JSTL 3.0, raw JDBC with HikariCP, and MySQL 8.0+). 
+> Designed following **strict MVC layered architecture**, **Third Normal Form (3NF) relational design**, **concurrency-safe ReentrantLock slot reservation**, and a **clinical hospital design system** (soft peach-white canvas `--bg: #FFF9F5`, pure white surfaces `--surface: #FFFFFF`, trust blue structure `--blue-600: #2A64A0`, and subtle peach accents) responsive across 375px mobile, 768px tablet, and 1280px desktop viewports.
 
 ---
 
-## 📋 Table of Contents
+## Table of Contents
 1. [Project Overview & Problem Statement](#1-project-overview--problem-statement)
 2. [User Roles & Key Features](#2-user-roles--key-features)
 3. [Technology Stack & Architectural Rationale](#3-technology-stack--architectural-rationale)
@@ -47,21 +55,21 @@ CareFirst is an end-to-end, zero-framework-bloat clinical operating system that 
 
 ## 2. User Roles & Key Features
 
-### 👑 Administrator
+### Administrator
 - **Central User & Practitioner Registry:** Manage accounts, onboard specialists, toggle account status (`ACTIVE`, `INACTIVE`, `LOCKED`).
 - **Operational Command Center:** Real-time throughput KPI cards (active sessions, total patients, doctors, booked appointments, completion rate).
 - **Immutable Security Audit Log:** Query and inspect sensitive administrative actions with originating IPv4/IPv6 addresses and timestamps.
 - **Dynamic Configuration & Demo Reset:** Modify system runtime parameters on-the-fly and restore factory demo data with 1 click.
 - **Live Database Diagnostics (`/db-test`):** Monitor connection latency, MySQL engine metadata, table row counts, and live CRUD latency benchmarks.
 
-### 🩺 Consulting Doctor
+### Consulting Doctor
 - **Recurring Schedule Planner:** Define weekly practice hours (shift start/end, slot duration templates).
 - **Daily Consultation Queue:** Real-time triage view of today's booked, confirmed, and completed patient consults.
 - **EHR Diagnosis & Prescription Authoring:** Record patient vitals, diagnosis notes, dosage instructions, and encounter records.
 - **Historical Patient Chart Review:** View comprehensive longitudinal records of visiting patients before consultation.
 - **Patient Satisfaction Feedback:** Track verified 1-to-5 star ratings and reviews submitted post-consultation.
 
-### 👤 Registered Patient
+### Registered Patient
 - **Self-Service Onboarding:** Account registration secured with BCrypt salted hashing and IP registration throttling.
 - **Specialist Catalog:** Search and filter physicians by medical specialization, experience, and fee.
 - **Live Slot Reservation:** Real-time slot selection with concurrency lock protection against simultaneous booking clashing.
@@ -92,38 +100,38 @@ CareFirst is architected as a strict **Layered Model-View-Controller (MVC)** web
 
 ```mermaid
 flowchart TD
-    Client["🌐 Web Browser (Desktop / Mobile Client)"] -->|HTTP / HTTPS| FilterChain["🛡️ Servlet Filter Interceptor Chain"]
-    
-    subgraph Filters ["Filter Layer (Cross-Cutting Concerns)"]
-        FilterChain --> F1["EncodingFilter (UTF-8)"]
-        F1 --> F2["LoggingFilter (Metrics & Latency)"]
-        F2 --> F3["TunnelSecurityFilter (SSL & Proxy Headers)"]
-        F3 --> F4["AuthFilter (Session Verification)"]
-        F4 --> F5["RoleFilter (RBAC Enforcer)"]
-    end
-    
-    F5 -->|Authorized Request| Servlets
-    
-    subgraph Controllers ["Presentation Layer (Jakarta Servlet 6.0)"]
-        Servlets["BaseServlet Controllers\\n(Auth, Dashboard, User, Appointment, DbTest)"]
-    end
-    
-    Servlets -->|Business Invocations| Services
-    Servlets -->|Forward HTML Request| JSP["🎨 View Layer (JSP 3.1 + JSTL + CSS Design System)"]
-    
-    subgraph Business ["Service Layer (Transactions & Coordination)"]
-        Services["Business Services & Cache\\n(AuthService, AppointmentService, DoctorCache)"]
-        Services <--> Concurrency["⚡ Concurrency Managers\\n(SlotLockManager, ReminderScheduler)"]
-    end
-    
-    Services -->|Data Persistence| DAOs
-    
-    subgraph Persistence ["Persistence Layer (JDBC & Connection Pool)"]
-        DAOs["Data Access Objects (RowMapper + PreparedStatement)\\n(UserDao, AppointmentDao, RecordDao)"]
-        DAOs --> Pool["🏊 HikariCP Connection Pool (Max: 20)"]
-    end
-    
-    Pool -->|TCP / Port 3306| DB[("🗄️ MySQL 8.0+ Database (3NF Relational Schema)")]
+ Client["Web Browser (Desktop / Mobile Client)"] -->|HTTP / HTTPS| FilterChain["Servlet Filter Interceptor Chain"]
+ 
+ subgraph Filters ["Filter Layer (Cross-Cutting Concerns)"]
+ FilterChain --> F1["EncodingFilter (UTF-8)"]
+ F1 --> F2["LoggingFilter (Metrics & Latency)"]
+ F2 --> F3["TunnelSecurityFilter (SSL & Proxy Headers)"]
+ F3 --> F4["AuthFilter (Session Verification)"]
+ F4 --> F5["RoleFilter (RBAC Enforcer)"]
+ end
+ 
+ F5 -->|Authorized Request| Servlets
+ 
+ subgraph Controllers ["Presentation Layer (Jakarta Servlet 6.0)"]
+ Servlets["BaseServlet Controllers\\n(Auth, Dashboard, User, Appointment, DbTest)"]
+ end
+ 
+ Servlets -->|Business Invocations| Services
+ Servlets -->|Forward HTML Request| JSP[" View Layer (JSP 3.1 + JSTL + CSS Design System)"]
+ 
+ subgraph Business ["Service Layer (Transactions & Coordination)"]
+ Services["Business Services & Cache\\n(AuthService, AppointmentService, DoctorCache)"]
+ Services <--> Concurrency[" Concurrency Managers\\n(SlotLockManager, ReminderScheduler)"]
+ end
+ 
+ Services -->|Data Persistence| DAOs
+ 
+ subgraph Persistence ["Persistence Layer (JDBC & Connection Pool)"]
+ DAOs["Data Access Objects (RowMapper + PreparedStatement)\\n(UserDao, AppointmentDao, RecordDao)"]
+ DAOs --> Pool[" HikariCP Connection Pool (Max: 20)"]
+ end
+ 
+ Pool -->|TCP / Port 3306| DB[(" MySQL 8.0+ Database (3NF Relational Schema)")]
 ```
 
 ---
@@ -139,127 +147,127 @@ The database schema is normalized strictly to **Third Normal Form (3NF)**:
 
 ```mermaid
 erDiagram
-    users ||--o| doctors : "specializes as (1:1)"
-    users ||--o| patients : "registered as (1:1)"
-    users ||--o{ notifications : "receives (1:N)"
-    users ||--o{ audit_logs : "triggers (1:N)"
-    doctors ||--o{ schedules : "defines (1:N)"
-    doctors ||--o{ time_slots : "allocates (1:N)"
-    doctors ||--o{ appointments : "consults (1:N)"
-    patients ||--o{ appointments : "books (1:N)"
-    time_slots ||--o| appointments : "reserves (1:1)"
-    appointments ||--o| medical_records : "generates (1:1)"
-    doctors ||--o{ medical_records : "authors (1:N)"
-    patients ||--o{ medical_records : "possesses (1:N)"
-    appointments ||--o| feedback : "rated by (1:1)"
-    doctors ||--o{ feedback : "receives (1:N)"
-    patients ||--o{ feedback : "submits (1:N)"
+ users ||--o| doctors : "specializes as (1:1)"
+ users ||--o| patients : "registered as (1:1)"
+ users ||--o{ notifications : "receives (1:N)"
+ users ||--o{ audit_logs : "triggers (1:N)"
+ doctors ||--o{ schedules : "defines (1:N)"
+ doctors ||--o{ time_slots : "allocates (1:N)"
+ doctors ||--o{ appointments : "consults (1:N)"
+ patients ||--o{ appointments : "books (1:N)"
+ time_slots ||--o| appointments : "reserves (1:1)"
+ appointments ||--o| medical_records : "generates (1:1)"
+ doctors ||--o{ medical_records : "authors (1:N)"
+ patients ||--o{ medical_records : "possesses (1:N)"
+ appointments ||--o| feedback : "rated by (1:1)"
+ doctors ||--o{ feedback : "receives (1:N)"
+ patients ||--o{ feedback : "submits (1:N)"
 
-    users {
-        int id PK
-        string name
-        string email UK
-        string password_hash
-        enum role
-        enum status
-        int failed_attempts
-        datetime locked_until
-        timestamp created_at
-    }
-    doctors {
-        int id PK,FK
-        string specialization
-        int experience
-        decimal consultation_fee
-        string room_number
-        text bio
-    }
-    patients {
-        int id PK,FK
-        int age
-        string gender
-        string phone
-        string blood_group
-        text address
-        string emergency_contact
-    }
-    schedules {
-        int id PK
-        int doctor_id FK
-        string day_of_week
-        time start_time
-        time end_time
-        int slot_duration_minutes
-        boolean is_active
-    }
-    time_slots {
-        int id PK
-        int doctor_id FK
-        date slot_date
-        time start_time
-        time end_time
-        boolean is_booked
-        int version
-    }
-    appointments {
-        int id PK
-        int doctor_id FK
-        int patient_id FK
-        int slot_id FK,UK
-        date appointment_date
-        time start_time
-        time end_time
-        enum status
-        string reason
-        text notes
-    }
-    medical_records {
-        int id PK
-        int appointment_id FK
-        int patient_id FK
-        int doctor_id FK
-        text diagnosis
-        text prescription
-        string vitals_blood_pressure
-        string vitals_heart_rate
-        string vitals_temperature
-        date record_date
-    }
-    feedback {
-        int id PK
-        int appointment_id FK,UK
-        int doctor_id FK
-        int patient_id FK
-        int rating
-        text comment
-    }
-    notifications {
-        int id PK
-        int user_id FK
-        string title
-        text message
-        string type
-        boolean is_read
-    }
-    system_settings {
-        string setting_key PK
-        text setting_value
-        string description
-    }
-    audit_logs {
-        int id PK
-        int user_id FK
-        string action
-        text details
-        string ip_address
-    }
-    login_attempts {
-        int id PK
-        string email
-        string ip_address
-        boolean success
-        timestamp attempted_at
-    }
+ users {
+ int id PK
+ string name
+ string email UK
+ string password_hash
+ enum role
+ enum status
+ int failed_attempts
+ datetime locked_until
+ timestamp created_at
+ }
+ doctors {
+ int id PK,FK
+ string specialization
+ int experience
+ decimal consultation_fee
+ string room_number
+ text bio
+ }
+ patients {
+ int id PK,FK
+ int age
+ string gender
+ string phone
+ string blood_group
+ text address
+ string emergency_contact
+ }
+ schedules {
+ int id PK
+ int doctor_id FK
+ string day_of_week
+ time start_time
+ time end_time
+ int slot_duration_minutes
+ boolean is_active
+ }
+ time_slots {
+ int id PK
+ int doctor_id FK
+ date slot_date
+ time start_time
+ time end_time
+ boolean is_booked
+ int version
+ }
+ appointments {
+ int id PK
+ int doctor_id FK
+ int patient_id FK
+ int slot_id FK,UK
+ date appointment_date
+ time start_time
+ time end_time
+ enum status
+ string reason
+ text notes
+ }
+ medical_records {
+ int id PK
+ int appointment_id FK
+ int patient_id FK
+ int doctor_id FK
+ text diagnosis
+ text prescription
+ string vitals_blood_pressure
+ string vitals_heart_rate
+ string vitals_temperature
+ date record_date
+ }
+ feedback {
+ int id PK
+ int appointment_id FK,UK
+ int doctor_id FK
+ int patient_id FK
+ int rating
+ text comment
+ }
+ notifications {
+ int id PK
+ int user_id FK
+ string title
+ text message
+ string type
+ boolean is_read
+ }
+ system_settings {
+ string setting_key PK
+ text setting_value
+ string description
+ }
+ audit_logs {
+ int id PK
+ int user_id FK
+ string action
+ text details
+ string ip_address
+ }
+ login_attempts {
+ int id PK
+ string email
+ string ip_address
+ boolean success
+ timestamp attempted_at
+ }
 ```
 
 *For column constraints, indexing strategies, and cascade policies, consult the complete [Data Dictionary](docs/data-dictionary.md).*
@@ -269,112 +277,112 @@ erDiagram
 ## 6. Project Structure Tree
 
 ```text
-├── pom.xml                                      # Maven POM (Dependencies, Plugins & Compiler settings)
-├── README.md                                    # Comprehensive system documentation & rubric mapping
-├── LICENSE                                      # MIT Open Source License
-├── .gitignore                                   # Ignore rules for target/, node_modules/, logs
-├── docs/                                        # Review 1 Submission Deliverables
-│   ├── Review1_Presentation.pptx                # 17-slide warm peach presentation deck
-│   ├── Review1_Presentation.pdf                 # Exported vector 16:9 presentation PDF
-│   ├── data-dictionary.md                       # Comprehensive 3NF schema specifications
-│   ├── er-diagram.png                           # Exported high-resolution ER Diagram
-│   ├── architecture-diagram.png                 # Exported MVC Layered Architecture Diagram
-│   ├── use-case-diagram.png                     # Exported Multi-Actor Use-Case Diagram
-│   ├── github-qr.png                            # QR Code pointing to public repository
-│   └── screenshots/                             # Verified responsive viewports (375px & 1280px)
-│       ├── landing-desktop.png / landing-mobile.png
-│       ├── login-desktop.png / login-mobile.png
-│       ├── register-desktop.png / register-mobile.png
-│       ├── admin-dashboard-desktop.png / admin-dashboard-mobile.png
-│       ├── doctor-dashboard-desktop.png / doctor-dashboard-mobile.png
-│       ├── patient-dashboard-desktop.png / patient-dashboard-mobile.png
-│       └── db-test-desktop.png / db-test-mobile.png
+├── pom.xml # Maven POM (Dependencies, Plugins & Compiler settings)
+├── README.md # Comprehensive system documentation & rubric mapping
+├── LICENSE # MIT Open Source License
+├── .gitignore # Ignore rules for target/, node_modules/, logs
+├── docs/ # Review 1 Submission Deliverables
+│ ├── Review1_Presentation.pptx # 17-slide warm peach presentation deck
+│ ├── Review1_Presentation.pdf # Exported vector 16:9 presentation PDF
+│ ├── data-dictionary.md # Comprehensive 3NF schema specifications
+│ ├── er-diagram.png # Exported high-resolution ER Diagram
+│ ├── architecture-diagram.png # Exported MVC Layered Architecture Diagram
+│ ├── use-case-diagram.png # Exported Multi-Actor Use-Case Diagram
+│ ├── github-qr.png # QR Code pointing to public repository
+│ └── screenshots/ # Verified responsive viewports (375px & 1280px)
+│ ├── landing-desktop.png / landing-mobile.png
+│ ├── login-desktop.png / login-mobile.png
+│ ├── register-desktop.png / register-mobile.png
+│ ├── admin-dashboard-desktop.png / admin-dashboard-mobile.png
+│ ├── doctor-dashboard-desktop.png / doctor-dashboard-mobile.png
+│ ├── patient-dashboard-desktop.png / patient-dashboard-mobile.png
+│ └── db-test-desktop.png / db-test-mobile.png
 ├── sql/
-│   ├── schema.sql                               # Normalized 3NF DDL schema with constraints & indexes
-│   ├── seed.sql                                 # Seed clinical demo dataset (16 users, 5 doctors, etc.)
-│   └── reset-demo.sql                           # Factory restore script for demo testing
+│ ├── schema.sql # Normalized 3NF DDL schema with constraints & indexes
+│ ├── seed.sql # Seed clinical demo dataset (16 users, 5 doctors, etc.)
+│ └── reset-demo.sql # Factory restore script for demo testing
 └── src/
-    ├── main/
-    │   ├── java/com/healthcare/
-    │   │   ├── package-info.java                # Root architectural contract documentation
-    │   │   ├── ServerLauncher.java              # Standalone embedded Tomcat runner
-    │   │   ├── model/                           # Domain POJO entities & contract interfaces
-    │   │   │   ├── package-info.java
-    │   │   │   ├── User.java, Doctor.java, Patient.java, Admin.java
-    │   │   │   ├── Appointment.java, MedicalRecord.java, Schedule.java, TimeSlot.java
-    │   │   │   ├── Feedback.java, Notification.java, SystemSetting.java, AuditLog.java
-    │   │   │   ├── Role.java, AppointmentStatus.java (Enums)
-    │   │   │   └── Authenticatable.java, Bookable.java, Notifiable.java, Reportable.java (Interfaces)
-    │   │   ├── dao/                             # Data Access Object persistence layer
-    │   │   │   ├── package-info.java
-    │   │   │   ├── Repository.java, RowMapper.java (Generic contracts)
-    │   │   │   └── UserDaoImpl.java, DoctorDaoImpl.java, PatientDaoImpl.java,
-    │   │   │       AppointmentDaoImpl.java, MedicalRecordDaoImpl.java, ScheduleDaoImpl.java,
-    │   │   │       FeedbackDaoImpl.java, NotificationDaoImpl.java, SettingsDaoImpl.java, AuditDaoImpl.java
-    │   │   ├── service/                         # Business logic, caching & transaction layer
-    │   │   │   ├── package-info.java
-    │   │   │   ├── AuthService.java, AppointmentService.java, UserService.java,
-    │   │   │   ├── RecordService.java, AnalyticsService.java, NotificationService.java,
-    │   │   │   ├── SettingsService.java, DoctorCache.java
-    │   │   ├── servlet/                         # Jakarta Servlet 6.0 HTTP presentation layer
-    │   │   │   ├── package-info.java
-    │   │   │   ├── BaseServlet.java (Lifecycle management, CSRF validation, JSON response)
-    │   │   │   ├── AuthServlet.java, HomeServlet.java, DashboardServlet.java,
-    │   │   │   ├── UserServlet.java, DoctorServlet.java, AppointmentServlet.java,
-    │   │   │   ├── MedicalRecordServlet.java, ScheduleServlet.java, FeedbackServlet.java,
-    │   │   │   ├── AnalyticsServlet.java, AuditServlet.java, SettingsServlet.java,
-    │   │   │   ├── DbTestServlet.java (/db-test live diagnostic & benchmark),
-    │   │   │   ├── HealthServlet.java (/health uptime & ping probe), ErrorServlet.java
-    │   │   ├── filter/                          # Servlet Filter interceptor chain
-    │   │   │   ├── package-info.java
-    │   │   │   ├── EncodingFilter.java (UTF-8 enforcement)
-    │   │   │   ├── LoggingFilter.java (Request execution duration & audit trail)
-    │   │   │   ├── TunnelSecurityFilter.java (Proxy scheme & SSL header adapter)
-    │   │   │   ├── AuthFilter.java (Private route authentication guard)
-    │   │   │   └── RoleFilter.java (Role-Based Access Control route guard)
-    │   │   ├── listener/                        # Application & session lifecycle listeners
-    │   │   │   ├── package-info.java
-    │   │   │   ├── AppContextListener.java (Pool initialization, DB migration & cleanup)
-    │   │   │   └── AppSessionListener.java (Active HTTP session counter)
-    │   │   ├── exception/                       # Custom domain exception hierarchy
-    │   │   │   ├── package-info.java
-    │   │   │   ├── HealthcareException.java (Root checked base)
-    │   │   │   ├── AuthenticationException.java, ValidationException.java,
-    │   │   │   ├── DatabaseException.java, ResourceNotFoundException.java,
-    │   │   │   └── AppointmentConflictException.java
-    │   │   ├── util/                            # Cross-layer utilities
-    │   │   │   ├── package-info.java
-    │   │   │   ├── DBConnection.java (HikariCP connection pool manager)
-    │   │   │   ├── DatabaseInitializer.java (Automatic schema & seed runner)
-    │   │   │   ├── PasswordUtil.java (BCrypt salt generator & verifier)
-    │   │   │   ├── CsrfUtil.java (Session-bound token generator & guard)
-    │   │   │   ├── ApiResponse.java (Generic <T> JSON response envelope)
-    │   │   │   ├── PdfReportGenerator.java, CsvExporter.java, RegistrationRateLimiter.java
-    │   │   └── concurrent/                      # Thread management & concurrency primitives
-    │   │       ├── package-info.java
-    │   │       ├── SlotLockManager.java (Keyed ReentrantLock slot booking protection)
-    │   │       ├── ReminderScheduler.java (ScheduledExecutorService appointment sweeps)
-    │   │       ├── AsyncNotificationManager.java, MetricsTracker.java
-    │   ├── resources/
-    │   │   ├── db.properties                    # Local database pool configuration
-    │   │   ├── db.properties.example            # Sanitized configuration template
-    │   │   ├── logback.xml                      # Structured SLF4J / Logback configuration
-    │   │   └── sql/schema.sql, sql/seed.sql     # Classpath packaged migrations
-    │   └── webapp/
-    │       ├── WEB-INF/
-    │       │   ├── web.xml                      # Servlet 6.0 deployment descriptor
-    │       │   └── views/                       # Jakarta JSP 3.1 server-rendered templates
-    │       │       ├── landing.jsp, login.jsp, register.jsp, db-test.jsp
-    │       │       ├── 404.jsp, 500.jsp, error.jsp
-    │       │       ├── fragments/ (head.jspf, topbar.jspf, sidebar.jspf, toast.jspf)
-    │       │       ├── admin/ (dashboard, users, appointments, analytics, settings, audit)
-    │       │       ├── doctor/ (dashboard, schedule, appointments, records, feedback)
-    │       │       └── patient/ (dashboard, booking, appointments, records, profile)
-    │       └── assets/
-    │           ├── css/style.css                # Warm peach CSS design system (tokens, bento grid)
-    │           └── js/app.js                    # Client-side validation, counters & toasts
-    └── test/java/com/healthcare/
-        └── PasswordUtilTest.java                # JUnit 5 cryptographic test suite
+ ├── main/
+ │ ├── java/com/healthcare/
+ │ │ ├── package-info.java # Root architectural contract documentation
+ │ │ ├── ServerLauncher.java # Standalone embedded Tomcat runner
+ │ │ ├── model/ # Domain POJO entities & contract interfaces
+ │ │ │ ├── package-info.java
+ │ │ │ ├── User.java, Doctor.java, Patient.java, Admin.java
+ │ │ │ ├── Appointment.java, MedicalRecord.java, Schedule.java, TimeSlot.java
+ │ │ │ ├── Feedback.java, Notification.java, SystemSetting.java, AuditLog.java
+ │ │ │ ├── Role.java, AppointmentStatus.java (Enums)
+ │ │ │ └── Authenticatable.java, Bookable.java, Notifiable.java, Reportable.java (Interfaces)
+ │ │ ├── dao/ # Data Access Object persistence layer
+ │ │ │ ├── package-info.java
+ │ │ │ ├── Repository.java, RowMapper.java (Generic contracts)
+ │ │ │ └── UserDaoImpl.java, DoctorDaoImpl.java, PatientDaoImpl.java,
+ │ │ │ AppointmentDaoImpl.java, MedicalRecordDaoImpl.java, ScheduleDaoImpl.java,
+ │ │ │ FeedbackDaoImpl.java, NotificationDaoImpl.java, SettingsDaoImpl.java, AuditDaoImpl.java
+ │ │ ├── service/ # Business logic, caching & transaction layer
+ │ │ │ ├── package-info.java
+ │ │ │ ├── AuthService.java, AppointmentService.java, UserService.java,
+ │ │ │ ├── RecordService.java, AnalyticsService.java, NotificationService.java,
+ │ │ │ ├── SettingsService.java, DoctorCache.java
+ │ │ ├── servlet/ # Jakarta Servlet 6.0 HTTP presentation layer
+ │ │ │ ├── package-info.java
+ │ │ │ ├── BaseServlet.java (Lifecycle management, CSRF validation, JSON response)
+ │ │ │ ├── AuthServlet.java, HomeServlet.java, DashboardServlet.java,
+ │ │ │ ├── UserServlet.java, DoctorServlet.java, AppointmentServlet.java,
+ │ │ │ ├── MedicalRecordServlet.java, ScheduleServlet.java, FeedbackServlet.java,
+ │ │ │ ├── AnalyticsServlet.java, AuditServlet.java, SettingsServlet.java,
+ │ │ │ ├── DbTestServlet.java (/db-test live diagnostic & benchmark),
+ │ │ │ ├── HealthServlet.java (/health uptime & ping probe), ErrorServlet.java
+ │ │ ├── filter/ # Servlet Filter interceptor chain
+ │ │ │ ├── package-info.java
+ │ │ │ ├── EncodingFilter.java (UTF-8 enforcement)
+ │ │ │ ├── LoggingFilter.java (Request execution duration & audit trail)
+ │ │ │ ├── TunnelSecurityFilter.java (Proxy scheme & SSL header adapter)
+ │ │ │ ├── AuthFilter.java (Private route authentication guard)
+ │ │ │ └── RoleFilter.java (Role-Based Access Control route guard)
+ │ │ ├── listener/ # Application & session lifecycle listeners
+ │ │ │ ├── package-info.java
+ │ │ │ ├── AppContextListener.java (Pool initialization, DB migration & cleanup)
+ │ │ │ └── AppSessionListener.java (Active HTTP session counter)
+ │ │ ├── exception/ # Custom domain exception hierarchy
+ │ │ │ ├── package-info.java
+ │ │ │ ├── HealthcareException.java (Root checked base)
+ │ │ │ ├── AuthenticationException.java, ValidationException.java,
+ │ │ │ ├── DatabaseException.java, ResourceNotFoundException.java,
+ │ │ │ └── AppointmentConflictException.java
+ │ │ ├── util/ # Cross-layer utilities
+ │ │ │ ├── package-info.java
+ │ │ │ ├── DBConnection.java (HikariCP connection pool manager)
+ │ │ │ ├── DatabaseInitializer.java (Automatic schema & seed runner)
+ │ │ │ ├── PasswordUtil.java (BCrypt salt generator & verifier)
+ │ │ │ ├── CsrfUtil.java (Session-bound token generator & guard)
+ │ │ │ ├── ApiResponse.java (Generic <T> JSON response envelope)
+ │ │ │ ├── PdfReportGenerator.java, CsvExporter.java, RegistrationRateLimiter.java
+ │ │ └── concurrent/ # Thread management & concurrency primitives
+ │ │ ├── package-info.java
+ │ │ ├── SlotLockManager.java (Keyed ReentrantLock slot booking protection)
+ │ │ ├── ReminderScheduler.java (ScheduledExecutorService appointment sweeps)
+ │ │ ├── AsyncNotificationManager.java, MetricsTracker.java
+ │ ├── resources/
+ │ │ ├── db.properties # Local database pool configuration
+ │ │ ├── db.properties.example # Sanitized configuration template
+ │ │ ├── logback.xml # Structured SLF4J / Logback configuration
+ │ │ └── sql/schema.sql, sql/seed.sql # Classpath packaged migrations
+ │ └── webapp/
+ │ ├── WEB-INF/
+ │ │ ├── web.xml # Servlet 6.0 deployment descriptor
+ │ │ └── views/ # Jakarta JSP 3.1 server-rendered templates
+ │ │ ├── landing.jsp, login.jsp, register.jsp, db-test.jsp
+ │ │ ├── 404.jsp, 500.jsp, error.jsp
+ │ │ ├── fragments/ (head.jspf, topbar.jspf, sidebar.jspf, toast.jspf)
+ │ │ ├── admin/ (dashboard, users, appointments, analytics, settings, audit)
+ │ │ ├── doctor/ (dashboard, schedule, appointments, records, feedback)
+ │ │ └── patient/ (dashboard, booking, appointments, records, profile)
+ │ └── assets/
+ │ ├── css/style.css # Warm peach CSS design system (tokens, bento grid)
+ │ └── js/app.js # Client-side validation, counters & toasts
+ └── test/java/com/healthcare/
+ └── PasswordUtilTest.java # JUnit 5 cryptographic test suite
 ```
 
 ---
@@ -412,11 +420,11 @@ mvn compile exec:java
 ```
 
 Once started, open your browser and navigate to:
-👉 **[http://localhost:8080](http://localhost:8080)**
+**[http://localhost:8080](http://localhost:8080)**
 
 #### Step 4: Verify Database Connectivity
 Visit the live diagnostic proof console:
-👉 **[http://localhost:8080/db-test](http://localhost:8080/db-test)**
+**[http://localhost:8080/db-test](http://localhost:8080/db-test)**
 
 ---
 
@@ -426,9 +434,9 @@ All demo accounts are pre-seeded and feature **1-click auto-fill buttons** on th
 
 | Role | Email Address | Password | Key Portal Capabilities |
 | :--- | :--- | :--- | :--- |
-| 👑 **Administrator** | `admin@carefirst.com` | `Admin@123` | System settings, user registry, audit logs, clinic analytics, `/db-test` live console |
-| 🩺 **Consulting Doctor** | `doctor.sarah@carefirst.com` | `Doctor@123` | Shift scheduler, live appointment queue, EHR diagnosis & prescription authoring |
-| 👤 **Registered Patient** | `john.doe@example.com` | `Patient@123` | Specialist catalog search, concurrency-safe live slot booking, medical chart archive |
+| **Administrator** | `admin@carefirst.com` | `Admin@123` | System settings, user registry, audit logs, clinic analytics, `/db-test` live console |
+| **Consulting Doctor** | `doctor.sarah@carefirst.com` | `Doctor@123` | Shift scheduler, live appointment queue, EHR diagnosis & prescription authoring |
+| **Registered Patient** | `john.doe@example.com` | `Patient@123` | Specialist catalog search, concurrency-safe live slot booking, medical chart archive |
 
 ---
 
@@ -439,11 +447,11 @@ The `/db-test` endpoint provides real-time verification of JDBC integration and 
 - **Engine & Driver Metadata:** Reports connected database engine (`MySQL 9.7.1`), catalog name (`healthcare_db`), and driver version (`mysql-connector-j 8.3.0`).
 - **Schema Record Counts:** Real-time row counts across all 12 tables.
 - **Automated Live CRUD Round-Trip Benchmark:** Live transaction executing:
-  1. `CREATE`: Parameterized `INSERT` into `system_settings` with temporary canary key.
-  2. `READ`: Parameterized `SELECT` asserting payload equality.
-  3. `UPDATE`: Parameterized `UPDATE` modifying canary record.
-  4. `DELETE`: Parameterized `DELETE` wiping canary row cleanly.
-  - **Result:** **100% PASSED** (All 4 operations executed in **8 ms**).
+ 1. `CREATE`: Parameterized `INSERT` into `system_settings` with temporary canary key.
+ 2. `READ`: Parameterized `SELECT` asserting payload equality.
+ 3. `UPDATE`: Parameterized `UPDATE` modifying canary record.
+ 4. `DELETE`: Parameterized `DELETE` wiping canary row cleanly.
+ - **Result:** **100% PASSED** (All 4 operations executed in **8 ms**).
 
 *Screenshot proof captured at [docs/screenshots/db-test-desktop.png](docs/screenshots/db-test-desktop.png).*
 
@@ -465,18 +473,18 @@ This mapping details how every dimension of the **Java Web Based Rubric (33 Mark
 ## 11. Review 1 Submission Pack & Artifacts
 
 All required submission deliverables are compiled and verified inside the [`docs/`](docs/) directory:
-- 📊 **Presentation Slides (PPTX):** [`docs/Review1_Presentation.pptx`](docs/Review1_Presentation.pptx) *(17 widescreen 16:9 slides with warm peach styling & embedded diagrams)*
-- 📄 **Presentation Document (PDF):** [`docs/Review1_Presentation.pdf`](docs/Review1_Presentation.pdf) *(High-resolution vector PDF export)*
-- 📑 **Data Dictionary:** [`docs/data-dictionary.md`](docs/data-dictionary.md) *(Table, column, data type, constraints, purpose)*
-- 🖼️ **ER Diagram:** [`docs/er-diagram.png`](docs/er-diagram.png)
-- 🏗️ **Architecture Diagram:** [`docs/architecture-diagram.png`](docs/architecture-diagram.png)
-- 🎭 **Use-Case Diagram:** [`docs/use-case-diagram.png`](docs/use-case-diagram.png)
-- 📱 **QR Code:** [`docs/github-qr.png`](docs/github-qr.png)
-- 📸 **Viewport Screenshots (Desktop & Mobile):** Located in [`docs/screenshots/`](docs/screenshots/)
-  - Landing: [`landing-desktop.png`](docs/screenshots/landing-desktop.png) • [`landing-mobile.png`](docs/screenshots/landing-mobile.png) • [`landing-tablet.png`](docs/screenshots/landing-tablet.png)
-  - Login: [`login-desktop.png`](docs/screenshots/login-desktop.png) • [`login-mobile.png`](docs/screenshots/login-mobile.png)
-  - Register: [`register-desktop.png`](docs/screenshots/register-desktop.png) • [`register-mobile.png`](docs/screenshots/register-mobile.png)
-  - Database Proof: [`db-test-desktop.png`](docs/screenshots/db-test-desktop.png) • [`db-test-mobile.png`](docs/screenshots/db-test-mobile.png)
-  - Admin Dashboard: [`admin-dashboard-desktop.png`](docs/screenshots/admin-dashboard-desktop.png) • [`admin-dashboard-mobile.png`](docs/screenshots/admin-dashboard-mobile.png)
-  - Doctor Dashboard: [`doctor-dashboard-desktop.png`](docs/screenshots/doctor-dashboard-desktop.png) • [`doctor-dashboard-mobile.png`](docs/screenshots/doctor-dashboard-mobile.png)
-  - Patient Dashboard: [`patient-dashboard-desktop.png`](docs/screenshots/patient-dashboard-desktop.png) • [`patient-dashboard-mobile.png`](docs/screenshots/patient-dashboard-mobile.png)
+- **Presentation Slides (PPTX):** [`docs/Review1_Presentation.pptx`](docs/Review1_Presentation.pptx) *(17 widescreen 16:9 slides with warm peach styling & embedded diagrams)*
+- **Presentation Document (PDF):** [`docs/Review1_Presentation.pdf`](docs/Review1_Presentation.pdf) *(High-resolution vector PDF export)*
+- **Data Dictionary:** [`docs/data-dictionary.md`](docs/data-dictionary.md) *(Table, column, data type, constraints, purpose)*
+- **ER Diagram:** [`docs/er-diagram.png`](docs/er-diagram.png)
+- **Architecture Diagram:** [`docs/architecture-diagram.png`](docs/architecture-diagram.png)
+- **Use-Case Diagram:** [`docs/use-case-diagram.png`](docs/use-case-diagram.png)
+- **QR Code:** [`docs/github-qr.png`](docs/github-qr.png)
+- **Viewport Screenshots (Desktop & Mobile):** Located in [`docs/screenshots/`](docs/screenshots/)
+ - Landing: [`landing-desktop.png`](docs/screenshots/landing-desktop.png) • [`landing-mobile.png`](docs/screenshots/landing-mobile.png) • [`landing-tablet.png`](docs/screenshots/landing-tablet.png)
+ - Login: [`login-desktop.png`](docs/screenshots/login-desktop.png) • [`login-mobile.png`](docs/screenshots/login-mobile.png)
+ - Register: [`register-desktop.png`](docs/screenshots/register-desktop.png) • [`register-mobile.png`](docs/screenshots/register-mobile.png)
+ - Database Proof: [`db-test-desktop.png`](docs/screenshots/db-test-desktop.png) • [`db-test-mobile.png`](docs/screenshots/db-test-mobile.png)
+ - Admin Dashboard: [`admin-dashboard-desktop.png`](docs/screenshots/admin-dashboard-desktop.png) • [`admin-dashboard-mobile.png`](docs/screenshots/admin-dashboard-mobile.png)
+ - Doctor Dashboard: [`doctor-dashboard-desktop.png`](docs/screenshots/doctor-dashboard-desktop.png) • [`doctor-dashboard-mobile.png`](docs/screenshots/doctor-dashboard-mobile.png)
+ - Patient Dashboard: [`patient-dashboard-desktop.png`](docs/screenshots/patient-dashboard-desktop.png) • [`patient-dashboard-mobile.png`](docs/screenshots/patient-dashboard-mobile.png)

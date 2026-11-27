@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const archMermaid = `flowchart TD
-    Client["🌐 Web Browser (Desktop / Mobile Client)"] -->|HTTPS / HTTP| FilterChain["🛡️ Servlet Filter Interceptor Chain"]
+    Client["Web Browser (Desktop / Mobile Client)"] -->|HTTPS / HTTP| FilterChain["Servlet Filter Interceptor Chain"]
     
     subgraph Filters ["Filter Layer (Cross-Cutting Concerns)"]
         FilterChain --> F1["EncodingFilter (UTF-8)"]
@@ -20,28 +20,28 @@ const archMermaid = `flowchart TD
     end
     
     Servlets -->|Business Invocations| Services
-    Servlets -->|Forward HTML Request| JSP["🎨 View Layer (JSP 3.1 + JSTL + CSS Tokens)"]
+    Servlets -->|Forward HTML Request| JSP["View Layer (JSP 3.1 + JSTL + CSS Tokens)"]
     
     subgraph Business ["Service Layer (Transactions & Coordination)"]
         Services["Business Services & Cache\\n(AuthService, AppointmentService, DoctorCache)"]
-        Services <--> Concurrency["⚡ Concurrency Managers\\n(SlotLockManager, ReminderScheduler)"]
+        Services <--> Concurrency["Concurrency Managers\\n(SlotLockManager, ReminderScheduler)"]
     end
     
     Services -->|Data Persistence| DAOs
     
     subgraph Persistence ["Persistence Layer (JDBC & Connection Pool)"]
         DAOs["Data Access Objects (RowMapper + PreparedStatement)\\n(UserDao, AppointmentDao, RecordDao)"]
-        DAOs --> Pool["🏊 HikariCP Connection Pool (Max: 20)"]
+        DAOs --> Pool["HikariCP Connection Pool (Max: 20)"]
     end
     
-    Pool -->|TCP / Port 3306| DB[("🗄️ MySQL 8.0+ Database (3NF Relational Schema)")]
+    Pool -->|TCP / Port 3306| DB[("MySQL 8.0+ Database (3NF Relational Schema)")]
 `;
 
 const useCaseMermaid = `flowchart LR
     subgraph Actors ["System Actors"]
-        Admin(("👑 Administrator"))
-        Doctor(("🩺 Doctor"))
-        Patient(("👤 Patient"))
+        Admin(("Administrator"))
+        Doctor(("Doctor"))
+        Patient(("Patient"))
     end
 
     subgraph AdminCases ["Admin Capabilities"]
@@ -165,7 +165,7 @@ function getHtml(title, subtitle, code) {
   await page.setContent(archHtml, { waitUntil: 'networkidle0' });
   await page.waitForSelector('#diagram svg', { timeout: 15000 });
   const archEl = await page.$('#diagram');
-  await archEl.screenshot({ path: path.join(__dirname, 'docs', 'architecture-diagram.png') });
+  await archEl.screenshot({ path: path.join(__dirname, '..', 'docs', 'architecture-diagram.png') });
   console.log('Generated docs/architecture-diagram.png');
 
   // 2. Use Case Diagram
@@ -173,7 +173,7 @@ function getHtml(title, subtitle, code) {
   await page.setContent(ucHtml, { waitUntil: 'networkidle0' });
   await page.waitForSelector('#diagram svg', { timeout: 15000 });
   const ucEl = await page.$('#diagram');
-  await ucEl.screenshot({ path: path.join(__dirname, 'docs', 'use-case-diagram.png') });
+  await ucEl.screenshot({ path: path.join(__dirname, '..', 'docs', 'use-case-diagram.png') });
   console.log('Generated docs/use-case-diagram.png');
 
   await browser.close();
