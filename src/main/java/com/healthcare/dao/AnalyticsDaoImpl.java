@@ -152,4 +152,26 @@ public class AnalyticsDaoImpl implements AnalyticsDao {
         }
         return stats;
     }
+
+    @Override
+    public Map<String, Double> getRevenuePerDay(int days) throws DatabaseException {
+        Map<String, Double> data = new LinkedHashMap<>();
+        String sql = "SELECT DATE_FORMAT(a.appointment_date, '%Y-%m-%d') AS dt, SUM(d.consultation_fee) AS revenue " +
+                "FROM appointments a JOIN doctors d ON a.doctor_id = d.id " +
+                "WHERE a.status = 'COMPLETED' AND a.appointment_date >= DATE_SUB(CURRENT_DATE, INTERVAL ? DAY) " +
+                "GROUP BY dt ORDER BY dt ASC";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, days);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    data.put(rs.getString("dt"), rs.getDouble("revenue"));
+                }
+            }
+        } catch (SQLException e) {
+            logger.error("Error retrieving revenue per day", e);
+            throw new DatabaseException("Database error generating revenue trend", e);
+        }
+        return data;
+    }
 }

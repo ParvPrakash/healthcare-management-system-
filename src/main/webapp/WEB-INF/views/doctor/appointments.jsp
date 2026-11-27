@@ -66,6 +66,13 @@
                                                             EHR & Rx
                                                         </a>
 
+                                                        <!-- Telehealth: private video room for confirmed upcoming consultations -->
+                                                        <c:if test="${app.videoJoinable}">
+                                                            <a href="${app.videoRoomUrl}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" title="Opens a private Jitsi Meet video room">
+                                                                Join Video
+                                                            </a>
+                                                        </c:if>
+
                                                         <!-- Complete Form -->
                                                         <form action="${pageContext.request.contextPath}/appointments/status" method="post" style="display:inline;">
                                                             <input type="hidden" name="csrfToken" value="${csrfToken}">

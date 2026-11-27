@@ -89,8 +89,19 @@
                         </div>
                     </div>
 
-                    <!-- Chart 3: Top Performing Physicians -->
+                    <!-- Chart 3: Revenue from completed consultations -->
                     <div class="bento-card col-span-12 reveal-card" style="--i: 6;">
+                        <div style="margin-bottom: 16px;">
+                            <h3 style="font-size: 1.15rem;">Revenue per Day (${selectedDays} Days)</h3>
+                            <p style="font-size: 0.82rem; color: var(--text-muted);">Consultation fees from completed appointments</p>
+                        </div>
+                        <div style="height: 260px; position: relative;">
+                            <canvas id="revenuePerDayChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 4: Top Performing Physicians -->
+                    <div class="bento-card col-span-12 reveal-card" style="--i: 7;">
                         <div style="margin-bottom: 16px;">
                             <h3 style="font-size: 1.15rem;">Top Clinicians by Patient Volume</h3>
                             <p style="font-size: 0.82rem; color: var(--text-muted);">Completed consultations by doctor</p>

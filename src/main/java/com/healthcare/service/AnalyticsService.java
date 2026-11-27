@@ -96,6 +96,10 @@ public class AnalyticsService {
         Map<String, Integer> busiestHours = analyticsDao.getBusiestHours();
         chartPayload.put("busiestHours", busiestHours);
 
+        // 6. Revenue from completed consultations (Bar chart)
+        Map<String, Double> revenuePerDay = analyticsDao.getRevenuePerDay(days);
+        chartPayload.put("revenuePerDay", revenuePerDay);
+
         return gson.toJson(chartPayload);
     }
 }

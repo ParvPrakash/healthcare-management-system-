@@ -121,12 +121,8 @@ public class AppointmentService {
                 // 9. Update live atomic metric counters
                 MetricsTracker.incrementBookingsToday();
 
-                // 10. Trigger asynchronous email/SMS dispatch via ExecutorService (§4.3)
-                final Appointment bookedApp = app;
-                AsyncNotificationManager.submit(() -> {
-                    logger.info("[ASYNC DISPATCH] Sent confirmation email and SMS for appointment #{} to patient #{}",
-                            bookedApp.getId(), patientId);
-                });
+                // 10. Email a copy of the confirmation in the background (only if SMTP is configured)
+                new NotificationService(notificationDao).dispatchExternal(patientId, notifPatient.getTitle(), notifPatient.getMessage());
 
                 return app;
 

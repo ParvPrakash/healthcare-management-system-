@@ -258,6 +258,21 @@ public class Appointment implements Reportable, Comparable<Appointment> {
         this.feedbackComment = feedbackComment;
     }
 
+    /**
+     * Video consultation is offered for confirmed appointments that are today or later.
+     */
+    public boolean isVideoJoinable() {
+        return id != null && status == AppointmentStatus.CONFIRMED
+                && appointmentDate != null && !appointmentDate.isBefore(LocalDate.now());
+    }
+
+    /**
+     * Private Jitsi Meet room shared by the doctor and the patient of this appointment.
+     */
+    public String getVideoRoomUrl() {
+        return id == null ? null : com.healthcare.util.TelehealthLinks.roomUrl(id);
+    }
+
     public String getStatusBadgeClass() {
         return status != null ? status.getCssClass() : "status-info";
     }

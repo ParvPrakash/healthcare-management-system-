@@ -247,6 +247,35 @@ function initCharts() {
             });
         }
 
+        // 4. Revenue per Day from completed consultations (Bar Chart)
+        const revenueCanvas = document.getElementById('revenuePerDayChart');
+        if (revenueCanvas && data.revenuePerDay) {
+            new Chart(revenueCanvas, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(data.revenuePerDay),
+                    datasets: [{
+                        label: 'Revenue',
+                        data: Object.values(data.revenuePerDay),
+                        backgroundColor: colors.sage,
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { callbacks: { label: (ctx) => '$' + ctx.parsed.y.toFixed(2) } }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, ticks: { callback: (v) => '$' + v }, grid: { color: 'rgba(226, 235, 243, 0.8)' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
     } catch (e) {
         console.error('Error rendering Chart.js charts', e);
     }

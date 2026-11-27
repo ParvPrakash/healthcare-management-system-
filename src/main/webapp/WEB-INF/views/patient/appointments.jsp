@@ -75,6 +75,13 @@
                                             <td>$<fmt:formatNumber value="${app.consultationFee}" minFractionDigits="0"/></td>
                                             <td style="text-align: right;">
                                                 <div style="display: inline-flex; gap: 8px;">
+                                                    <!-- Telehealth: private video room for confirmed upcoming consultations -->
+                                                    <c:if test="${app.videoJoinable}">
+                                                        <a href="${app.videoRoomUrl}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" title="Opens a private Jitsi Meet video room">
+                                                            Join Video
+                                                        </a>
+                                                    </c:if>
+
                                                     <!-- If completed, allow leaving feedback -->
                                                     <c:if test="${app.status == 'COMPLETED'}">
                                                         <button type="button" class="btn btn-secondary btn-sm"

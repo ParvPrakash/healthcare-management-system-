@@ -2,11 +2,8 @@ package com.healthcare.listener;
 
 import com.healthcare.concurrent.AsyncNotificationManager;
 import com.healthcare.concurrent.ReminderScheduler;
-import com.healthcare.dao.AppointmentDaoImpl;
-import com.healthcare.dao.NotificationDaoImpl;
-import com.healthcare.model.Appointment;
-import com.healthcare.model.Notification;
 import com.healthcare.service.AnalyticsService;
+import com.healthcare.service.ReminderService;
 import com.healthcare.service.SettingsService;
 import com.healthcare.util.DBConnection;
 import jakarta.servlet.ServletContext;
@@ -16,7 +13,6 @@ import jakarta.servlet.annotation.WebListener;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.List;
 
 /**
  * Lifecycle Listener for the ServletContext.
@@ -62,20 +58,9 @@ public class AppContextListener implements ServletContextListener {
 
         ReminderScheduler.startScheduler(
                 () -> {
-                    // Periodic reminder task
+                    // Periodic reminder task: one reminder per confirmed appointment per day
                     try {
-                        AppointmentDaoImpl dao = new AppointmentDaoImpl();
-                        NotificationDaoImpl notifDao = new NotificationDaoImpl();
-                        List<Appointment> todayApps = dao.findTodayAppointments();
-                        for (Appointment a : todayApps) {
-                            if ("CONFIRMED".equalsIgnoreCase(a.getStatus().name())) {
-                                Notification reminder = new Notification(a.getPatientId(),
-                                        "Appointment Reminder",
-                                        "You have an upcoming appointment today at " + a.getFormattedTime(),
-                                        "INFO");
-                                notifDao.save(reminder);
-                            }
-                        }
+                        new ReminderService().sendDueReminders(java.time.LocalDate.now());
                     } catch (Exception e) {
                         logger.error("Error during scheduled reminder execution", e);
                     }

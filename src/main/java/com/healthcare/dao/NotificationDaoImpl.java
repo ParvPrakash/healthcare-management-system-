@@ -7,10 +7,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.sql.*;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * JDBC implementation of {@link NotificationDao} using pooled connections and PreparedStatements.
+ */
 public class NotificationDaoImpl implements NotificationDao {
     private static final Logger logger = LoggerFactory.getLogger(NotificationDaoImpl.class);
 
@@ -180,6 +184,24 @@ public class NotificationDaoImpl implements NotificationDao {
         } catch (SQLException e) {
             logger.error("Error deleting notification {}", id, e);
             throw new DatabaseException("Database error deleting notification", e);
+        }
+    }
+
+    @Override
+    public boolean existsForUserSince(int userId, String title, String message, LocalDate since) throws DatabaseException {
+        String sql = "SELECT 1 FROM notifications WHERE user_id = ? AND title = ? AND message = ? AND created_at >= ? LIMIT 1";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, userId);
+            ps.setString(2, title);
+            ps.setString(3, message);
+            ps.setTimestamp(4, Timestamp.valueOf(since.atStartOfDay()));
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        } catch (SQLException e) {
+            logger.error("Error checking existing notification for user {}", userId, e);
+            throw new DatabaseException("Database error checking notifications", e);
         }
     }
 }
