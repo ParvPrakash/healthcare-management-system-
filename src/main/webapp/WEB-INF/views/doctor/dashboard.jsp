@@ -17,7 +17,7 @@
             <main class="content-body">
                 <div class="page-header">
                     <div>
-                        <h1 class="page-title">Welcome back, Dr. <c:out value="${sessionScope.USER.name}" /></h1>
+                        <h1 class="page-title">Welcome back, <c:out value="${sessionScope.USER.displayName}" /></h1>
                         <p class="page-subtitle">Here is your clinical workload, today's schedule, and patient ratings</p>
                     </div>
                     <div class="header-actions">

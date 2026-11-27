@@ -35,6 +35,11 @@ public class Doctor extends User {
         this.consultationFee = consultationFee;
     }
 
+    /** Name with exactly one "Dr." prefix, for display. */
+    public String getDisplayName() {
+        return com.healthcare.util.DoctorNames.withTitle(getName());
+    }
+
     @Override
     public String getDashboardPath() {
         return "/doctor/dashboard";

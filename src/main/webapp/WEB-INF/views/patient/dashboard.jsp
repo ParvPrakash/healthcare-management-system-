@@ -36,7 +36,7 @@
                                     <div class="stat-icon" style="width: 52px; height: 52px; background: var(--blue-50); color: var(--blue-600); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
                                     <div>
                                         <div class="chip status-peach" style="margin-bottom: 6px;">Next Confirmed Consultation</div>
-                                        <h2 style="font-size: 1.45rem; margin-bottom: 4px;">Dr. <c:out value="${nextAppointment.doctorName}" /></h2>
+                                        <h2 style="font-size: 1.45rem; margin-bottom: 4px;"><c:out value="${nextAppointment.doctorDisplayName}" /></h2>
                                         <p style="font-size: 0.88rem; color: var(--text-muted);">
                                             <c:out value="${nextAppointment.specialization}" /> • <strong><c:out value="${nextAppointment.appointmentDate}" /> at <c:out value="${nextAppointment.formattedTime}" /></strong>
                                         </p>
@@ -154,7 +154,7 @@
                                                 <span style="font-size: 0.75rem; color: var(--text-muted);"><c:out value="${rec.recordDate}" /></span>
                                             </div>
                                             <div style="font-size: 0.82rem; margin-bottom: 4px;">
-                                                <strong>Doctor:</strong> Dr. <c:out value="${rec.doctorName}" />
+                                                <strong>Doctor:</strong> <c:out value="${rec.doctorDisplayName}" />
                                             </div>
                                             <div style="font-size: 0.8rem; color: var(--text-muted);">
                                                 Rx: <c:out value="${rec.prescription}" />

@@ -700,7 +700,8 @@ h4 {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  overflow: hidden;
+  overflow-x: auto; /* wide tables scroll sideways inside the card instead of widening the page */
+  -webkit-overflow-scrolling: touch;
   box-shadow: var(--shadow-sm);
 }
 
@@ -2029,5 +2030,57 @@ font-weight: 600;
   ::after {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Small-phone fixes (Review 2): verified at 375px with scripts/capture-review2.js
+   ========================================================================== */
+
+/* Decorative background blobs sit partly off-screen; never let them widen the page */
+html {
+  overflow-x: clip;
+}
+
+.btn-sm {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  /* Top bar: icon-only search and avatar-only profile pill */
+  .search-btn {
+    min-width: 0;
+    padding: 8px 10px;
+  }
+
+  .search-btn span,
+  .search-btn .shortcut-kbd,
+  .user-pill > div:not(.avatar-initials) {
+    display: none;
+  }
+
+  .topbar-right {
+    gap: 8px;
+  }
+
+  .app-topbar {
+    padding: 0 12px;
+  }
+
+  /* Notification dropdown fits inside the screen */
+  #notifDropdown {
+    width: min(340px, calc(100vw - 24px)) !important;
+  }
+
+  /* Demo-account buttons stack instead of being cut off */
+  .auth-demo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Auth pages: panels shrink to the screen width */
+  .auth-split-wrapper,
+  .auth-split-wrapper > * {
+    max-width: 100%;
+    min-width: 0;
   }
 }

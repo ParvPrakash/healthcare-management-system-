@@ -34,6 +34,7 @@ import java.util.Optional;
                 "/appointments/reschedule",
                 "/appointments/cancel",
                 "/appointments/complete",
+                "/appointments/status",
                 "/appointments/pdf",
                 "/admin/appointments/export"
         }
@@ -142,9 +143,33 @@ public class AppointmentServlet extends BaseServlet {
             case "/appointments/complete":
                 handleCompleteAppointment(req, resp, user, ip);
                 break;
+            case "/appointments/status": {
+                // The appointment tables post a target status; route it to the matching action.
+                String target = routeForStatus(req.getParameter("status"));
+                if ("/appointments/cancel".equals(target)) {
+                    handleCancelAppointment(req, resp, user, ip);
+                } else if ("/appointments/complete".equals(target)) {
+                    handleCompleteAppointment(req, resp, user, ip);
+                } else {
+                    redirect(req, resp, user.getDashboardPath() + "?error=unsupported_status");
+                }
+                break;
+            }
             default:
                 doGet(req, resp);
         }
+    }
+
+    /**
+     * Maps a status submitted from an appointment table to the action that performs it.
+     *
+     * @return "/appointments/cancel", "/appointments/complete", or null if unsupported
+     */
+    static String routeForStatus(String status) {
+        AppointmentStatus target = AppointmentStatus.fromString(status);
+        if (target == AppointmentStatus.CANCELLED) return "/appointments/cancel";
+        if (target == AppointmentStatus.COMPLETED) return "/appointments/complete";
+        return null;
     }
 
     private void handleBookAppointment(HttpServletRequest req, HttpServletResponse resp, User user, String ip)

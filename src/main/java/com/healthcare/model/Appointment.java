@@ -186,6 +186,11 @@ public class Appointment implements Reportable, Comparable<Appointment> {
         this.updatedAt = updatedAt;
     }
 
+    /** Doctor name with exactly one "Dr." prefix, for display. */
+    public String getDoctorDisplayName() {
+        return com.healthcare.util.DoctorNames.withTitle(doctorName);
+    }
+
     public String getDoctorName() {
         return doctorName;
     }

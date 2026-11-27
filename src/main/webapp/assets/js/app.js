@@ -505,9 +505,6 @@ function initDoctorFilters() {
         cards.forEach(c => observer.observe(c));
     }
 }
-cards.forEach(c => observer.observe(c));
-    }
-}
 
 /* --- 10. FDHS-Grade Hero "Find Care" Console Search & Filter --- */
 function initHeroFindCare() {

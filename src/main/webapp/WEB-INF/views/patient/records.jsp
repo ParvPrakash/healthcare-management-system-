@@ -36,7 +36,7 @@
                                             <div class="chip status-peach" style="margin-bottom: 6px;">Consultation Record</div>
                                             <h3 style="font-size: 1.35rem; margin-bottom: 4px;"><c:out value="${rec.diagnosis}" /></h3>
                                             <p style="font-size: 0.85rem; color: var(--text-muted);">
-                                                Attending Physician: <strong>Dr. <c:out value="${rec.doctorName}" /></strong>
+                                                Attending Physician: <strong><c:out value="${rec.doctorDisplayName}" /></strong>
                                             </p>
                                         </div>
                                         <div style="text-align: right;">

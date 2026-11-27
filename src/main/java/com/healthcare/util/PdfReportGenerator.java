@@ -72,7 +72,7 @@ public final class PdfReportGenerator {
             addCell(infoTable, appointment.getPatientName() + (appointment.getPatientBloodGroup() != null ? " [Blood Group: " + appointment.getPatientBloodGroup() + "]" : ""), bodyFont, Color.WHITE);
 
             addCell(infoTable, "Attending Doctor:", boldFont, peachLight);
-            addCell(infoTable, "Dr. " + appointment.getDoctorName() + " (" + appointment.getDoctorSpecialization() + ")", bodyFont, peachLight);
+            addCell(infoTable, DoctorNames.withTitle(appointment.getDoctorName()) + " (" + appointment.getDoctorSpecialization() + ")", bodyFont, peachLight);
 
             addCell(infoTable, "Consultation Reason:", boldFont, Color.WHITE);
             addCell(infoTable, appointment.getReason() != null ? appointment.getReason() : "General Consultation", bodyFont, Color.WHITE);
@@ -113,7 +113,7 @@ public final class PdfReportGenerator {
             // Doctor digital sign-off: shown only once a clinical record exists
             if (record != null) {
                 Paragraph signOff = new Paragraph(
-                        "Digitally signed by Dr. " + appointment.getDoctorName()
+                        "Digitally signed by " + DoctorNames.withTitle(appointment.getDoctorName())
                                 + " on " + (record.getRecordDate() != null ? record.getRecordDate() : java.time.LocalDate.now())
                                 + "\nVerification code: " + verificationCode(appointment, record),
                         FontFactory.getFont(FontFactory.HELVETICA_BOLD, 10, new Color(42, 100, 160)));

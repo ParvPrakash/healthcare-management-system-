@@ -63,7 +63,7 @@
                                                 <div style="font-size: 0.78rem; color: var(--text-muted);"><c:out value="${app.formattedTime}" /></div>
                                             </td>
                                             <td>
-                                                <div style="font-weight: 600;">Dr. <c:out value="${app.doctorName}" /></div>
+                                                <div style="font-weight: 600;"><c:out value="${app.doctorDisplayName}" /></div>
                                             </td>
                                             <td><c:out value="${app.specialization}" /></td>
                                             <td><c:out value="${app.reasonForVisit}" /></td>
@@ -85,7 +85,7 @@
                                                     <!-- If completed, allow leaving feedback -->
                                                     <c:if test="${app.status == 'COMPLETED'}">
                                                         <button type="button" class="btn btn-secondary btn-sm"
-                                                                onclick="openFeedbackModal('${app.id}', '${app.doctorId}', '${app.doctorName}')">
+                                                                onclick="openFeedbackModal('${app.id}', '${app.doctorId}', '${app.doctorDisplayName}')">
                                                             ★ Review Doctor
                                                         </button>
                                                     </c:if>

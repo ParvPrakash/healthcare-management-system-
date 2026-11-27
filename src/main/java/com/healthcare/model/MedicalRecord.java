@@ -125,6 +125,11 @@ public class MedicalRecord {
         this.createdAt = createdAt;
     }
 
+    /** Doctor name with exactly one "Dr." prefix, for display. */
+    public String getDoctorDisplayName() {
+        return com.healthcare.util.DoctorNames.withTitle(doctorName);
+    }
+
     public String getDoctorName() {
         return doctorName;
     }

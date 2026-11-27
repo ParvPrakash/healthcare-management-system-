@@ -115,7 +115,7 @@
                                 <select name="doctorId" id="bookingDoctorSelect" class="form-control" required>
                                     <option value="">-- Choose a Clinician --</option>
                                     <c:forEach var="doc" items="${doctors}">
-                                        <option value="${doc.id}">Dr. ${doc.name} (${doc.specialization} - $${doc.consultationFee})</option>
+                                        <option value="${doc.id}"><c:out value="${doc.displayName}" /> (${doc.specialization} - $${doc.consultationFee})</option>
                                     </c:forEach>
                                 </select>
                             </div>
