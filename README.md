@@ -32,6 +32,7 @@
 9. [Database Connectivity & /db-test Verification](#9-database-connectivity---db-test-verification)
 10. [Rubric to Code Mapping Table](#10-rubric-to-code-mapping-table)
 11. [Review 1 Submission Pack & Artifacts](#11-review-1-submission-pack--artifacts)
+12. [Review 2: New Features, Testing & Code Quality](#12-review-2-new-features-testing--code-quality)
 
 ---
 
@@ -381,8 +382,9 @@ erDiagram
  │ └── assets/
  │ ├── css/style.css # Warm peach CSS design system (tokens, bento grid)
  │ └── js/app.js # Client-side validation, counters & toasts
- └── test/java/com/healthcare/
- └── PasswordUtilTest.java # JUnit 5 cryptographic test suite
+ └── test/java/com/healthcare/ # JUnit 5 + Mockito tests (see section 12.3)
+ ├── filter/ concurrent/ service/ servlet/ notification/ util/ model/
+ └── dao/DaoIntegrationTest.java # MySQL integration tests (tag: integration)
 ```
 
 ---
@@ -488,3 +490,91 @@ All required submission deliverables are compiled and verified inside the [`docs
  - Admin Dashboard: [`admin-dashboard-desktop.png`](docs/screenshots/admin-dashboard-desktop.png) • [`admin-dashboard-mobile.png`](docs/screenshots/admin-dashboard-mobile.png)
  - Doctor Dashboard: [`doctor-dashboard-desktop.png`](docs/screenshots/doctor-dashboard-desktop.png) • [`doctor-dashboard-mobile.png`](docs/screenshots/doctor-dashboard-mobile.png)
  - Patient Dashboard: [`patient-dashboard-desktop.png`](docs/screenshots/patient-dashboard-desktop.png) • [`patient-dashboard-mobile.png`](docs/screenshots/patient-dashboard-mobile.png)
+
+---
+
+## 12. Review 2: New Features, Testing & Code Quality
+
+**Submission pack:** [`docs/Review2_Presentation.pptx`](docs/Review2_Presentation.pptx) • [`docs/Review2_Presentation.pdf`](docs/Review2_Presentation.pdf) (16 slides) • screenshots in [`docs/review2/screenshots/`](docs/review2/screenshots/)
+
+### 12.1 What was added since Review 1
+
+| Feature | Where | Notes |
+|---|---|---|
+| Telehealth video room | [`TelehealthLinks.java`](src/main/java/com/healthcare/util/TelehealthLinks.java), patient & doctor `appointments.jsp` | "Join Video" on CONFIRMED visits today or later. Opens a private [Jitsi Meet](https://meet.jit.si) room whose name is an HMAC-SHA256 of the appointment id. |
+| Prescription PDF sign-off | [`PdfReportGenerator.java`](src/main/java/com/healthcare/util/PdfReportGenerator.java) | Doctor sign-off + 12-character SHA-256 verification code that changes if any clinical detail changes. Only the patient, their doctor or an admin can download it. |
+| Email notifications | [`notification/`](src/main/java/com/healthcare/notification/) , [`NotificationService.java`](src/main/java/com/healthcare/service/NotificationService.java) | `NotificationChannel` interface + `EmailChannel` (Jakarta Mail). Sent on a background thread; a failing channel never breaks a booking. SMS is **not** implemented. |
+| Daily reminders without duplicates | [`ReminderService.java`](src/main/java/com/healthcare/service/ReminderService.java) | One reminder per CONFIRMED appointment per day. |
+| Revenue per Day chart | [`AnalyticsDaoImpl.java`](src/main/java/com/healthcare/dao/AnalyticsDaoImpl.java), `admin/analytics.jsp`, `app.js` | Fourth Chart.js chart on the admin analytics page. |
+
+### 12.2 Optional configuration (environment variables)
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `CAREFIRST_SMTP_HOST`, `CAREFIRST_SMTP_PORT`, `CAREFIRST_SMTP_USER`, `CAREFIRST_SMTP_PASSWORD`, `CAREFIRST_SMTP_FROM` | Turns on real email (STARTTLS) | Email off; alerts still appear in the in-app bell |
+| `CAREFIRST_TELEHEALTH_SECRET` | Secret used to make video room names | Demo secret (change it for real use) |
+
+Example (Gmail with an app password):
+```bash
+export CAREFIRST_SMTP_HOST=smtp.gmail.com CAREFIRST_SMTP_PORT=587
+export CAREFIRST_SMTP_USER=you@gmail.com CAREFIRST_SMTP_PASSWORD='app-password' CAREFIRST_SMTP_FROM=you@gmail.com
+mvn compile exec:java
+```
+
+### 12.3 Running the tests
+
+```bash
+mvn test                                              # 77 unit tests, no database needed (~4 s)
+mvn test -Dtest.excludedGroups= -Dgroups=integration  # 3 MySQL integration tests (needs MySQL running)
+```
+
+| Area | Test classes | Tests |
+|---|---|---|
+| Security filters | `AuthFilterTest`, `RoleFilterTest` | 10 |
+| Concurrency | `SlotLockManagerTest` (10-thread race on one slot) | 4 |
+| Booking transactions | `AppointmentServiceTest` (commit, rollback, lock always released) | 5 |
+| Login / register | `AuthServiceTest` | 7 |
+| Reminders & email | `ReminderServiceTest`, `NotificationServiceTest`, `EmailChannelTest` | 12 |
+| PDF, telehealth, analytics | `PdfReportGeneratorTest`, `TelehealthLinksTest`, `AnalyticsServiceTest` | 7 |
+| Security utils | `SecurityUtilsTest` (BCrypt, CSRF, rate limiting) | 7 |
+| Regression tests | `AppointmentServletTest`, `DoctorNamesTest`, `VitalsTest` | 20 |
+| Models | `ModelTest` | 5 |
+| MySQL integration | `DaoIntegrationTest` (runs inside a transaction that is rolled back) | 3 |
+
+Unit tests use Mockito to replace DAOs, so they never touch the database. Integration tests are tagged `integration`, skip themselves when MySQL is not reachable, and leave no data behind.
+
+### 12.4 Bugs found and fixed during Review 2
+
+| Bug | Effect | Fix |
+|---|---|---|
+| `/appointments/pdf` had no access check | Anyone, even logged out, could download any patient's medical summary by changing `?id=` | Only the patient, their doctor or an admin (`AppointmentServlet.canViewSummary`) |
+| Duplicated block at the end of `app.js` | Syntax error, so no page JavaScript ran (counters at 0, empty charts) | Removed the duplicate |
+| Cancel / Complete buttons posted to `/appointments/status` | Route did not exist, 404 | Added the route |
+| Reminder job re-sent every hour | 186 reminder rows where 6 were needed | `ReminderService` + [`sql/cleanup-duplicate-reminders.sql`](sql/cleanup-duplicate-reminders.sql) |
+| Doctor names already stored with "Dr." | "Dr. Dr. Sarah Jenkins" | [`DoctorNames.java`](src/main/java/com/healthcare/util/DoctorNames.java) |
+| Vitals typed with units | PDF showed "70 bpm bpm" | [`Vitals.java`](src/main/java/com/healthcare/util/Vitals.java) |
+| Log line claimed "email and SMS sent" | Nothing was actually sent | Real `EmailChannel`, honest logging |
+| Wide tables and top bar on phones | Page scrolled sideways at 375px | CSS fixes in `style.css` |
+
+To clean duplicate reminders in an existing database:
+```bash
+mysql -u root healthcare_db < sql/cleanup-duplicate-reminders.sql
+```
+
+### 12.5 Screenshots & responsive check
+
+```bash
+npm install            # once, installs puppeteer-core
+node scripts/capture-review2.js   # app must be running; uses Brave (set BROWSER_PATH for Chrome)
+```
+Captures 16 pages at 1280 / 768 / 375px into `docs/review2/screenshots/` and checks that none scrolls sideways (result: 16/16, saved in `responsive-check.json`).
+Rebuild the deck with `python3 scripts/build_review2.py`.
+
+### 12.6 Rubric mapping (Review 2)
+
+| Criterion | Evidence |
+|---|---|
+| Code Quality & Testing (10) | 80 automated tests (section 12.3), 8 real bugs found and fixed with regression tests (12.4), Javadoc on new classes, layered packages |
+| Teamwork & Collaboration (5) | Shared GitHub repo, conventional commit messages, module ownership on the Teamwork slide |
+| Innovation (2) | Tamper-evident PDF codes, HMAC video rooms, pluggable notification channels, self-checking responsive screenshots |
+
