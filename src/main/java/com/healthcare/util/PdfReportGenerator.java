@@ -33,9 +33,9 @@ public final class PdfReportGenerator {
             document.open();
 
             // Colors
-            Color peachDark = new Color(165, 83, 58);
-            Color peachLight = new Color(255, 245, 238);
-            Color textDark = new Color(58, 43, 37);
+            Color peachDark = new Color(15, 61, 62);      // teal ink (Clinical calm)
+            Color peachLight = new Color(238, 245, 242);
+            Color textDark = new Color(19, 41, 42);
 
             // Fonts
             Font titleFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 20, peachDark);
@@ -116,7 +116,7 @@ public final class PdfReportGenerator {
                         "Digitally signed by " + DoctorNames.withTitle(appointment.getDoctorName())
                                 + " on " + (record.getRecordDate() != null ? record.getRecordDate() : java.time.LocalDate.now())
                                 + "\nVerification code: " + verificationCode(appointment, record),
-                        FontFactory.getFont(FontFactory.HELVETICA_BOLD, 10, new Color(42, 100, 160)));
+                        FontFactory.getFont(FontFactory.HELVETICA_BOLD, 10, new Color(37, 107, 93)));
                 signOff.setSpacingBefore(24);
                 document.add(signOff);
             }
@@ -158,7 +158,7 @@ public final class PdfReportGenerator {
         PdfPCell cell = new PdfPCell(new Phrase(text, font));
         cell.setBackgroundColor(bgColor);
         cell.setPadding(6);
-        cell.setBorderColor(new Color(243, 227, 216));
+        cell.setBorderColor(new Color(226, 233, 231));
         table.addCell(cell);
     }
 }

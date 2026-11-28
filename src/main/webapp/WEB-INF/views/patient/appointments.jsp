@@ -84,6 +84,9 @@
 
                                                     <!-- If completed, allow leaving feedback -->
                                                     <c:if test="${app.status == 'COMPLETED'}">
+                                                        <a href="${pageContext.request.contextPath}/appointments/pdf?id=${app.id}" class="btn btn-secondary btn-sm" title="Visit summary and prescription">
+                                                            PDF
+                                                        </a>
                                                         <button type="button" class="btn btn-secondary btn-sm"
                                                                 onclick="openFeedbackModal('${app.id}', '${app.doctorId}', '${app.doctorDisplayName}')">
                                                             ★ Review Doctor

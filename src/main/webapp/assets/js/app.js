@@ -147,8 +147,13 @@ function initCharts() {
         const data = JSON.parse(rawJson);
 
         // Chart palette (Clinical calm): teal series, light sage second series, slate and sand for the rest
+        // Lines, labels and grid follow the light/dark theme (read once, when the charts are drawn).
+        const css = getComputedStyle(document.documentElement);
+        const v = (name, fallback) => (css.getPropertyValue(name).trim() || fallback);
+        Chart.defaults.color = v('--text-muted', '#566968');
+        Chart.defaults.borderColor = v('--border', '#E2E9E7');
         const colors = {
-            blue600: '#2F7D6D',
+            blue600: v('--peach-500', '#2F7D6D'),
             blue400: '#5E9C8A',
             blue200: '#BFD8CE',
             blueSoft: 'rgba(47, 125, 109, 0.12)',
@@ -185,7 +190,7 @@ function initCharts() {
                     maintainAspectRatio: false,
                     plugins: { legend: { display: false } },
                     scales: {
-                        y: { beginAtZero: true, grid: { color: 'rgba(120, 150, 148, 0.15)' } },
+                        y: { beginAtZero: true, grid: { color: v('--border', '#E2E9E7') } },
                         x: { grid: { display: false } }
                     }
                 }
@@ -240,7 +245,7 @@ function initCharts() {
                     maintainAspectRatio: false,
                     plugins: { legend: { display: false } },
                     scales: {
-                        y: { beginAtZero: true, grid: { color: 'rgba(120, 150, 148, 0.15)' } },
+                        y: { beginAtZero: true, grid: { color: v('--border', '#E2E9E7') } },
                         x: { grid: { display: false } }
                     }
                 }
@@ -269,7 +274,7 @@ function initCharts() {
                         tooltip: { callbacks: { label: (ctx) => '$' + ctx.parsed.y.toFixed(2) } }
                     },
                     scales: {
-                        y: { beginAtZero: true, ticks: { callback: (v) => '\u20B9' + v }, grid: { color: 'rgba(120, 150, 148, 0.15)' } },
+                        y: { beginAtZero: true, ticks: { callback: (v) => '\u20B9' + v }, grid: { color: v('--border', '#E2E9E7') } },
                         x: { grid: { display: false } }
                     }
                 }
