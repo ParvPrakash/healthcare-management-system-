@@ -19,6 +19,22 @@ from build_presentation import (  # noqa: E402
 )
 import build_presentation as base  # noqa: E402
 
+# Review 2 follows the app's "Clinical calm" redesign (white, teal ink, teal-sage accent), not Review 1's peach.
+from pptx.dml.color import RGBColor  # noqa: E402
+_TEAL = {
+    "BG_COLOR": RGBColor(255, 255, 255), "SURFACE_COLOR": RGBColor(255, 255, 255),
+    "PEACH_TINT": RGBColor(238, 245, 242), "PEACH_BORDER": RGBColor(226, 233, 231),
+    "PEACH_PRIMARY": RGBColor(47, 125, 109), "PEACH_DARK": RGBColor(15, 61, 62),
+    "TEXT_MAIN": RGBColor(19, 41, 42), "TEXT_MUTED": RGBColor(86, 105, 104), "SUCCESS_COLOR": RGBColor(46, 122, 78),
+}
+for _k, _v in _TEAL.items():
+    setattr(base, _k, _v)
+PEACH_BORDER, PEACH_DARK, PEACH_TINT = _TEAL["PEACH_BORDER"], _TEAL["PEACH_DARK"], _TEAL["PEACH_TINT"]
+SUCCESS_COLOR, SURFACE_COLOR, TEXT_MAIN, TEXT_MUTED = (_TEAL[k] for k in ("SUCCESS_COLOR", "SURFACE_COLOR", "TEXT_MAIN", "TEXT_MUTED"))
+# Their default colours were bound when build_presentation was imported: rebind them too.
+base.add_card.__defaults__ = (_TEAL["SURFACE_COLOR"], _TEAL["PEACH_BORDER"])
+base.add_bullet_list.__defaults__ = (None, 12, _TEAL["TEXT_MAIN"])
+
 DOCS = os.path.abspath("docs")
 SHOTS = os.path.join(DOCS, "review2", "screenshots")
 OUT = os.path.join(DOCS, "Review2_Presentation.pptx")
@@ -306,7 +322,7 @@ picture(s, os.path.join(SHOTS, "landing-tablet.png"), 6.3, 1.55, 2.0, 3.4, "768p
 picture(s, os.path.join(SHOTS, "landing-mobile.png"), 8.5, 1.55, 1.6, 3.4, "375px")
 picture(s, os.path.join(SHOTS, "admin-dashboard-mobile.png"), 10.4, 1.55, 1.6, 3.4, "Admin, 375px")
 bullets(s, 0.8, 5.45, 11.7, 1.25, [
-    "One warm peach design system (CSS variables), light + dark theme, keyboard command palette (⌘K)",
+    "One 'Clinical calm' design system (CSS variables: white, teal ink, one accent), light + dark theme, keyboard command palette (⌘K)",
     "Automated check: scripts/capture-review2.js loads 16 pages at 1280 / 768 / 375px – 16/16 without sideways scrolling",
 ], size=13)
 
