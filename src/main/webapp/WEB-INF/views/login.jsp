@@ -19,8 +19,8 @@
                 </a>
 
                 <div class="auth-brand-copy">
-                    <h3>Clinical care you can trust</h3>
-                    <p>Access your health records, view lab reports, communicate with your medical specialists, and manage your OPD appointments seamlessly.</p>
+                    <h3>Your appointments and records, in one place.</h3>
+                    <p>Book visits, see your records and download prescriptions from one account.</p>
                 </div>
             </div>
 
@@ -31,8 +31,8 @@
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                     </div>
                     <div>
-                        <div class="auth-trust-label">NABH Accredited Facility</div>
-                        <div class="auth-trust-desc">Certified clinical standards &amp; patient safety</div>
+                        <div class="auth-trust-label">Your chart in one place</div>
+                        <div class="auth-trust-desc">Visits, diagnoses and prescriptions, kept together</div>
                     </div>
                 </div>
                 <div class="auth-trust-item">
@@ -40,8 +40,8 @@
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                     </div>
                     <div>
-                        <div class="auth-trust-label">Confidential &amp; Encrypted</div>
-                        <div class="auth-trust-desc">ABDM &amp; HIPAA-compliant digital records</div>
+                        <div class="auth-trust-label">Private by default</div>
+                        <div class="auth-trust-desc">Only you and your doctors can open your records</div>
                     </div>
                 </div>
                 <div class="auth-trust-item">
@@ -49,8 +49,8 @@
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                     </div>
                     <div>
-                        <div class="auth-trust-label">Direct OPD Scheduling</div>
-                        <div class="auth-trust-desc">Real-time availability with verified specialists</div>
+                        <div class="auth-trust-label">Live doctor slots</div>
+                        <div class="auth-trust-desc">Book any open time and get the confirmation by email</div>
                     </div>
                 </div>
             </div>

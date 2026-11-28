@@ -61,7 +61,7 @@
                                             <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                                                 <div style="display: flex; gap: 14px; align-items: center;">
                                                     <div class="doctor-avatar" style="width: 48px; height: 48px; font-size: 1.1rem; margin-bottom: 0;">
-                                                        <c:out value="${doc.name.substring(0, 1)}" />
+                                                        <c:out value="${doc.initials}" />
                                                     </div>
                                                     <div>
                                                         <h4 style="font-size: 1.05rem;"><c:out value="${doc.name}" /></h4>
@@ -70,7 +70,7 @@
                                                 </div>
                                                 <div style="text-align: right;">
                                                     <div style="font-weight: 700; color: var(--peach-700); font-size: 1.1rem;">
-                                                        $<fmt:formatNumber value="${doc.consultationFee}" minFractionDigits="0" />
+                                                        &#8377;<fmt:formatNumber value="${doc.consultationFee}" minFractionDigits="0" />
                                                     </div>
                                                     <div style="font-size: 0.78rem; color: var(--warning); font-weight: 600;">
                                                         ★ <fmt:formatNumber value="${doc.rating}" minFractionDigits="1" maxFractionDigits="1" />

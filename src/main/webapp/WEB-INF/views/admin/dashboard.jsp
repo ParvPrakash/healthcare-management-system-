@@ -67,7 +67,7 @@
                             <span class="stat-title">Gross Revenue</span>
                             <div class="stat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
                         </div>
-                        <div class="stat-value">$<span data-counter="${stats.totalRevenue}">0</span></div>
+                        <div class="stat-value">&#8377;<span data-counter="${stats.totalRevenue}">0</span></div>
                         <div class="stat-delta positive">Completed consultations</div>
                     </div>
 
@@ -130,7 +130,7 @@
                                                             <c:out value="${app.status.displayName}" />
                                                         </span>
                                                     </td>
-                                                    <td>$<fmt:formatNumber value="${app.consultationFee}" minFractionDigits="0"/></td>
+                                                    <td>&#8377;<fmt:formatNumber value="${app.consultationFee}" minFractionDigits="0"/></td>
                                                 </tr>
                                             </c:forEach>
                                         </c:when>

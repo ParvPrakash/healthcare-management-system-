@@ -120,7 +120,7 @@
                                                             <c:out value="${app.status.displayName}" />
                                                         </span>
                                                     </td>
-                                                    <td>$<fmt:formatNumber value="${app.consultationFee}" minFractionDigits="0"/></td>
+                                                    <td>&#8377;<fmt:formatNumber value="${app.consultationFee}" minFractionDigits="0"/></td>
                                                 </tr>
                                             </c:forEach>
                                         </c:when>

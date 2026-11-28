@@ -146,15 +146,15 @@ function initCharts() {
         const rawJson = scriptEl.textContent;
         const data = JSON.parse(rawJson);
 
-        // Hospital Trust Chart styling palette (blue series + peach accent + sage/slate)
+        // Chart palette (Clinical calm): teal series, light sage second series, slate and sand for the rest
         const colors = {
-            blue600: '#2A64A0',
-            blue400: '#5E9BD0',
-            blue200: '#C7DDF0',
-            blueSoft: 'rgba(42, 100, 160, 0.15)',
-            peach400: '#F5A57A',
-            peachSoft: 'rgba(245, 165, 122, 0.25)',
-            sage: '#3F8F6B',
+            blue600: '#2F7D6D',
+            blue400: '#5E9C8A',
+            blue200: '#BFD8CE',
+            blueSoft: 'rgba(47, 125, 109, 0.12)',
+            peach400: '#93BDAE',
+            peachSoft: 'rgba(147, 189, 174, 0.25)',
+            sage: '#2E7A4E',
             slate: '#8DA0B2',
             sand: '#C98A2E'
         };
@@ -185,7 +185,7 @@ function initCharts() {
                     maintainAspectRatio: false,
                     plugins: { legend: { display: false } },
                     scales: {
-                        y: { beginAtZero: true, grid: { color: 'rgba(226, 235, 243, 0.8)' } },
+                        y: { beginAtZero: true, grid: { color: 'rgba(120, 150, 148, 0.15)' } },
                         x: { grid: { display: false } }
                     }
                 }
@@ -240,7 +240,7 @@ function initCharts() {
                     maintainAspectRatio: false,
                     plugins: { legend: { display: false } },
                     scales: {
-                        y: { beginAtZero: true, grid: { color: 'rgba(226, 235, 243, 0.8)' } },
+                        y: { beginAtZero: true, grid: { color: 'rgba(120, 150, 148, 0.15)' } },
                         x: { grid: { display: false } }
                     }
                 }
@@ -269,7 +269,7 @@ function initCharts() {
                         tooltip: { callbacks: { label: (ctx) => '$' + ctx.parsed.y.toFixed(2) } }
                     },
                     scales: {
-                        y: { beginAtZero: true, ticks: { callback: (v) => '$' + v }, grid: { color: 'rgba(226, 235, 243, 0.8)' } },
+                        y: { beginAtZero: true, ticks: { callback: (v) => '\u20B9' + v }, grid: { color: 'rgba(120, 150, 148, 0.15)' } },
                         x: { grid: { display: false } }
                     }
                 }
