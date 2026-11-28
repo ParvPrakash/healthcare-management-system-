@@ -225,7 +225,7 @@
                             </section>
 
                             <!-- Services & Features Bento -->
-                            <section class="content-body" style="padding-top: 40px; padding-bottom: 80px;">
+                            <section class="content-body" style="padding-top: 40px; padding-bottom: 40px;">
                                 <div class="page-header"
                                     style="text-align: center; justify-content: center; margin-bottom: 36px;">
                                     <div>
@@ -284,46 +284,7 @@
                                         </p>
                                     </div>
                                 </div>
-
-                                <!-- Call to action card -->
-                                <div class="bento-card col-span-12"
-                                    style="background: linear-gradient(135deg, var(--surface-soft), var(--peach-100)); text-align: center; padding: 48px 24px; border-color: var(--peach-300);">
-                                    <h2 style="font-size: 2.2rem; margin-bottom: 12px;">Ready to elevate your healthcare
-                                        experience?</h2>
-                                    <p
-                                        style="color: var(--text-muted); max-width: 600px; margin: 0 auto 28px; font-size: 1.05rem;">
-                                        Join thousands of patients receiving compassionate, top-rated care at CareFirst.
-                                    </p>
-                                    <div style="display: flex; gap: 14px; justify-content: center;">
-                                        <a href="${pageContext.request.contextPath}/register" class="btn btn-primary"
-                                            style="padding: 12px 28px;">
-                                            Create Your Patient Portal
-                                        </a>
-                                        <a href="${pageContext.request.contextPath}/login" class="btn btn-secondary"
-                                            style="padding: 12px 28px;">
-                                            Staff & Admin Sign In
-                                        </a>
-                                    </div>
-                                </div>
                             </section>
-                        </main>
-
-                        <!-- Footer -->
-                        <footer
-                            style="border-top: 1px solid var(--border); padding: 32px 24px; text-align: center; color: var(--text-muted); font-size: 0.86rem; background: var(--surface);">
-                            <p>&copy; 2026 CareFirst Health Center. Secure Jakarta Servlet 6.0 & HikariCP Enterprise
-                                Architecture.</p>
-                        </footer>
-
-                        <%@ include file="/WEB-INF/views/fragments/toast.jspf" %>
-                    </body>
-
-                </html>
-                <a href="${pageContext.request.contextPath}/login" class="doc-card-overlay-link"
-                    aria-label="View all doctors and specialist catalog"></a>
-                </article>
-                </div>
-                </section>
 
                 <!-- Clinical Excellence Services Bento Grid (FDHS-grade) -->
                 <section class="services-section" id="servicesSection">
@@ -787,7 +748,7 @@
                         <div>
                             <h4 class="footer-col-title">Patient Resources</h4>
                             <ul class="footer-nav-list">
-                                <li><a href="#heroFindCare">Find a Doctor</a></li>
+                                <li><a href="#specialistsSection">Find a Doctor</a></li>
                                 <li><a href="${pageContext.request.contextPath}/register">Book an Appointment</a></li>
                                 <li><a href="${pageContext.request.contextPath}/login">Patient Portal Login</a></li>
                                 <li><a href="${pageContext.request.contextPath}/login">Doctor &amp; Staff Login</a></li>

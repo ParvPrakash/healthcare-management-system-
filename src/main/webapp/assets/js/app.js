@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initModals();
     initSlotPicker();
     initDoctorFilters();
+    initReviewsCarousel();
 });
 
 /* --- 1. Theme Management (Light / Dark) --- */
