@@ -27,24 +27,34 @@ import java.util.stream.Collectors;
 public class AppointmentService {
     private static final Logger logger = LoggerFactory.getLogger(AppointmentService.class);
 
+    @FunctionalInterface
+    interface ConnectionSupplier {
+        Connection get() throws SQLException, DatabaseException;
+    }
+
     private final AppointmentDao appointmentDao;
     private final ScheduleDao scheduleDao;
     private final NotificationDao notificationDao;
     private final AuditDao auditDao;
+    private final ConnectionSupplier connectionSupplier;
 
     public AppointmentService() {
-        this.appointmentDao = new AppointmentDaoImpl();
-        this.scheduleDao = new ScheduleDaoImpl();
-        this.notificationDao = new NotificationDaoImpl();
-        this.auditDao = new AuditDaoImpl();
+        this(new AppointmentDaoImpl(), new ScheduleDaoImpl(), new NotificationDaoImpl(), new AuditDaoImpl(), DBConnection::getConnection);
     }
 
     public AppointmentService(AppointmentDao appointmentDao, ScheduleDao scheduleDao,
                               NotificationDao notificationDao, AuditDao auditDao) {
+        this(appointmentDao, scheduleDao, notificationDao, auditDao, DBConnection::getConnection);
+    }
+
+    AppointmentService(AppointmentDao appointmentDao, ScheduleDao scheduleDao,
+                       NotificationDao notificationDao, AuditDao auditDao,
+                       ConnectionSupplier connectionSupplier) {
         this.appointmentDao = appointmentDao;
         this.scheduleDao = scheduleDao;
         this.notificationDao = notificationDao;
         this.auditDao = auditDao;
+        this.connectionSupplier = connectionSupplier;
     }
 
     /**
@@ -65,7 +75,7 @@ public class AppointmentService {
             throw new AppointmentConflictException("This time slot is currently being processed by another user. Please choose another slot.");
         }
 
-        try (Connection conn = DBConnection.getConnection()) {
+        try (Connection conn = connectionSupplier.get()) {
             // 2. Begin strict database transaction
             conn.setAutoCommit(false);
             conn.setTransactionIsolation(Connection.TRANSACTION_REPEATABLE_READ);
@@ -156,7 +166,7 @@ public class AppointmentService {
             throw new AppointmentConflictException("Target time slot is currently being processed. Please choose another.");
         }
 
-        try (Connection conn = DBConnection.getConnection()) {
+        try (Connection conn = connectionSupplier.get()) {
             conn.setAutoCommit(false);
             conn.setTransactionIsolation(Connection.TRANSACTION_REPEATABLE_READ);
 
@@ -214,7 +224,7 @@ public class AppointmentService {
     public boolean cancelAppointment(int appointmentId, String cancelReason, Integer requestingUserId, String ipAddress)
             throws ResourceNotFoundException, DatabaseException {
 
-        try (Connection conn = DBConnection.getConnection()) {
+        try (Connection conn = connectionSupplier.get()) {
             conn.setAutoCommit(false);
             try {
                 Appointment app = appointmentDao.findById(appointmentId)
@@ -255,7 +265,7 @@ public class AppointmentService {
 
     public boolean completeAppointment(int appointmentId, Integer doctorId, String ipAddress)
             throws ResourceNotFoundException, DatabaseException {
-        try (Connection conn = DBConnection.getConnection()) {
+        try (Connection conn = connectionSupplier.get()) {
             conn.setAutoCommit(false);
             try {
                 Appointment app = appointmentDao.findById(appointmentId)

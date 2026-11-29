@@ -121,10 +121,10 @@ logo = os.path.abspath("src/main/webapp/assets/img/apple-touch-icon.png")
 if os.path.exists(logo):
     s.shapes.add_picture(logo, Inches(1.6), Inches(1.3), Inches(0.85), Inches(0.85))
 text(s, 2.6, 1.3, 9, 0.4, "PROJECT REVIEW 2 • TESTING, FEATURES & POLISH", 13, PEACH_DARK, True)
-text(s, 2.6, 1.8, 9, 0.9, "Online Healthcare Management System (CareFirst)", 30, TEXT_MAIN, True, font="Georgia")
+text(s, 2.6, 1.8, 9, 0.9, "Online Healthcare Management System (Javac Health Care)", 30, TEXT_MAIN, True, font="Georgia")
 text(s, 2.6, 3.05, 9, 0.5, "Jakarta Servlet 6 • JSP 3.1 • JDBC + HikariCP • MySQL • JUnit 5 + Mockito", 15, PEACH_DARK)
 text(s, 2.6, 3.9, 9, 2.4, [
-    "Team: <Member 1>, <Member 2>, <Member 3>, <Member 4>",
+    "Team: Gautam Kumar, Prakash Gupta, Deepanshu Singh, Parv Prakash",
     "Course: Java Web Programming Lab • Galgotias University",
     "Review 2 date: 30 November 2026",
     "Repository: " + REPO,
@@ -314,10 +314,10 @@ bullets(s, 0.8, 5.45, 11.7, 1.25, [
 s = new_slide("Teamwork & Collaboration")
 table(s, 0.8, 1.6, 7.0, [
     ["Member", "Role / modules owned"],
-    ["<Member 1>", "<role>"],
-    ["<Member 2>", "<role>"],
-    ["<Member 3>", "<role>"],
-    ["<Member 4>", "<role>"],
+    ["Gautam Kumar", "Frontend UI, clinical footer & reviews carousel"],
+    ["Prakash Gupta", "Core module, testing & documentation"],
+    ["Deepanshu Singh", "Backend architecture, security, Review 2 features & tests"],
+    ["Parv Prakash", "Repository setup, project structure & coordination"],
 ], [2.4, 4.6], size=14)
 bullets(s, 8.1, 1.6, 4.4, 5.3, [
     "Shared public GitHub repo, work merged into main",
@@ -335,7 +335,7 @@ bullets(s, 0.8, 1.6, 11.7, 5.3, [
     "Pluggable notification channels – email today, SMS / WhatsApp later with one class",
     "Self-checking UI: a script captures screenshots and fails if a page scrolls sideways",
     "One-command demo: embedded Tomcat, self-creating schema, 'reset demo data' button",
-], title="What makes CareFirst different", size=18)
+], title="What makes Javac Health Care different", size=18)
 
 # 16. Repo ------------------------------------------------------------------------------------
 s = new_slide("GitHub Repository, Setup & Demo Logins")

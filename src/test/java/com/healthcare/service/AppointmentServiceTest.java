@@ -8,12 +8,9 @@ import com.healthcare.exception.ValidationException;
 import com.healthcare.model.Appointment;
 import com.healthcare.model.AppointmentStatus;
 import com.healthcare.model.TimeSlot;
-import com.healthcare.util.DBConnection;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.mockito.MockedStatic;
 
 import java.sql.Connection;
 import java.time.LocalDate;
@@ -29,8 +26,8 @@ import static org.mockito.Mockito.*;
  * Tests the booking transaction: commit on success, rollback on every failure,
  * and the slot lock always being released.
  *
- * <p>{@link DBConnection} is mocked statically, so the test controls the JDBC connection
- * and can verify commit()/rollback() without a real database.</p>
+ * <p>A mock JDBC {@link Connection} is supplied directly so the unit tests verify
+ * commit()/rollback() without initializing the HikariCP database pool.</p>
  */
 class AppointmentServiceTest {
     private static final int DOCTOR = 2, PATIENT = 7, SLOT = 4_242;
@@ -40,7 +37,7 @@ class AppointmentServiceTest {
     private NotificationDao notificationDao;
     private AuditDao auditDao;
     private Connection conn;
-    private MockedStatic<DBConnection> db;
+    private AppointmentService.ConnectionSupplier connectionSupplier;
     private AppointmentService service;
 
     @BeforeEach
@@ -50,14 +47,9 @@ class AppointmentServiceTest {
         notificationDao = mock(NotificationDao.class);
         auditDao = mock(AuditDao.class);
         conn = mock(Connection.class);
-        db = mockStatic(DBConnection.class);
-        db.when(DBConnection::getConnection).thenReturn(conn);
-        service = new AppointmentService(appointmentDao, scheduleDao, notificationDao, auditDao);
-    }
-
-    @AfterEach
-    void tearDown() {
-        db.close();
+        connectionSupplier = mock(AppointmentService.ConnectionSupplier.class);
+        when(connectionSupplier.get()).thenReturn(conn);
+        service = new AppointmentService(appointmentDao, scheduleDao, notificationDao, auditDao, connectionSupplier);
     }
 
     private TimeSlot freeSlot(int doctorId) {
@@ -129,7 +121,7 @@ class AppointmentServiceTest {
     void blankReason() {
         assertThrows(ValidationException.class,
                 () -> service.bookAppointment(PATIENT, DOCTOR, SLOT, "   ", "ip"));
-        db.verifyNoInteractions();
+        verifyNoInteractions(connectionSupplier);
     }
 
     /** After every outcome another thread must be able to lock the slot again. */

@@ -2,13 +2,13 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html lang="en">
-<c:set var="pageTitle" value="Internal Server Error (500) — CareFirst Hospital" scope="request"/>
+<c:set var="pageTitle" value="Internal Server Error (500) — Javac Health Care" scope="request"/>
 <%@ include file="/WEB-INF/views/fragments/head.jspf" %>
 <body class="auth-page">
     <div class="auth-card" style="text-align: center; max-width: 520px; background: var(--surface); padding: 40px 32px; border-radius: var(--radius-xl); border: 1px solid var(--border-cool); box-shadow: var(--shadow-md);">
         <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 24px;">
-            <img src="${pageContext.request.contextPath}/assets/img/logo.svg" alt="CareFirst" width="40" height="40">
-            <span style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 700; color: var(--blue-800);">CareFirst</span>
+            <img src="${pageContext.request.contextPath}/assets/img/logo.svg" alt="Javac Health Care" width="40" height="40">
+            <span style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 700; color: var(--blue-800);">Javac Health Care</span>
         </div>
         <div style="font-size: 3.8rem; font-family: var(--font-heading); font-weight: 700; color: var(--danger); margin-bottom: 8px; line-height: 1;">
             500

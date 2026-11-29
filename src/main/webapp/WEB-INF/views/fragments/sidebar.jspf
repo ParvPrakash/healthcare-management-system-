@@ -3,9 +3,9 @@
 
 <aside class="app-sidebar" id="appSidebar">
     <a href="${pageContext.request.contextPath}/" class="brand-header">
-        <img src="${pageContext.request.contextPath}/assets/img/logo.svg" alt="CareFirst" width="32" height="32" class="brand-logo-img">
+        <img src="${pageContext.request.contextPath}/assets/img/logo.svg" alt="Javac Health Care" width="32" height="32" class="brand-logo-img">
         <div>
-            <div class="brand-title">CareFirst</div>
+            <div class="brand-title">Javac Health Care</div>
             <div class="brand-sub">Hospital &amp; Clinics</div>
         </div>
     </a>

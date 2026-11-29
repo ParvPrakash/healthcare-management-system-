@@ -99,7 +99,7 @@ public class SettingsServlet extends BaseServlet {
             com.healthcare.util.RegistrationRateLimiter.reset();
 
             // Refresh settings in context
-            String clinicName = settingsService.getSetting("clinic_name", "CareFirst Health Center");
+            String clinicName = settingsService.getSetting("clinic_name", "Javac Health Care");
             req.getServletContext().setAttribute("CLINIC_NAME", clinicName);
 
             if (isAjaxRequest(req)) {

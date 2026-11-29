@@ -2,7 +2,7 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html lang="en">
-<c:set var="pageTitle" value="System & Clinic Settings — CareFirst Admin" scope="request"/>
+<c:set var="pageTitle" value="System & Clinic Settings — Javac Health Care Admin" scope="request"/>
 <c:set var="activeNav" value="settings" scope="request"/>
 <%@ include file="/WEB-INF/views/fragments/head.jspf" %>
 <body>

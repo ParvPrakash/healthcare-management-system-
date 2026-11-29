@@ -3,7 +3,7 @@
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <!DOCTYPE html>
 <html lang="en">
-<c:set var="pageTitle" value="Database Connectivity Proof & Diagnostics — CareFirst" scope="request"/>
+<c:set var="pageTitle" value="Database Connectivity Proof & Diagnostics — Javac Health Care" scope="request"/>
 <c:set var="activeNav" value="dbtest" scope="request"/>
 <%@ include file="/WEB-INF/views/fragments/head.jspf" %>
 <body>
@@ -17,9 +17,9 @@
                 <!-- Standalone Evaluator Sidebar Shell -->
                 <aside class="app-sidebar" id="appSidebar">
                     <a href="${pageContext.request.contextPath}/" class="brand-header">
-                        <img src="${pageContext.request.contextPath}/assets/img/logo.svg" alt="CareFirst" width="32" height="32" class="sidebar-logo-img">
+                        <img src="${pageContext.request.contextPath}/assets/img/logo.svg" alt="Javac Health Care" width="32" height="32" class="sidebar-logo-img">
                         <div>
-                            <div class="brand-title">CareFirst</div>
+                            <div class="brand-title">Javac Health Care</div>
                             <div class="brand-sub">Hospital &amp; Clinics</div>
                         </div>
                     </a>

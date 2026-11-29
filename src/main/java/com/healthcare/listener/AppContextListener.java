@@ -43,13 +43,13 @@ public class AppContextListener implements ServletContextListener {
         // 2. Load global clinic settings into application scope
         try {
             SettingsService settingsService = new SettingsService();
-            String clinicName = settingsService.getSetting("clinic_name", "CareFirst Health Center");
+            String clinicName = settingsService.getSetting("clinic_name", "Javac Health Care");
             context.setAttribute("CLINIC_NAME", clinicName);
             context.setAttribute("APP_VERSION", "1.0.0");
             logger.info("Loaded clinic configuration: {}", clinicName);
         } catch (Exception e) {
             logger.warn("Could not load initial clinic settings", e);
-            context.setAttribute("CLINIC_NAME", "CareFirst Health Center");
+            context.setAttribute("CLINIC_NAME", "Javac Health Care");
         }
 
         // 3. Start background schedulers (Appointment Reminders & Analytics refresh)

@@ -2,7 +2,7 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html lang="en">
-<c:set var="pageTitle" value="Doctor Schedule Manager — CareFirst" scope="request"/>
+<c:set var="pageTitle" value="Doctor Schedule Manager — Javac Health Care" scope="request"/>
 <c:set var="activeNav" value="schedule" scope="request"/>
 <%@ include file="/WEB-INF/views/fragments/head.jspf" %>
 <body>

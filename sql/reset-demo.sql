@@ -350,7 +350,7 @@ INSERT INTO feedback (id, appointment_id, doctor_id, patient_id, rating, comment
 
 -- 9. System Settings
 INSERT INTO system_settings (setting_key, setting_value, description) VALUES
-('clinic_name', 'CareFirst Health Center', 'Public official clinic display name'),
+('clinic_name', 'Javac Health Care', 'Public official clinic display name'),
 ('clinic_phone', '+1 (800) 555-CARE', 'Clinic emergency and inquiry telephone'),
 ('clinic_email', 'contact@carefirst.com', 'Primary administrative contact email'),
 ('clinic_address', '742 Healthcare Parkway, Suite 100, Metro City, MC 90210', 'Physical clinic address'),

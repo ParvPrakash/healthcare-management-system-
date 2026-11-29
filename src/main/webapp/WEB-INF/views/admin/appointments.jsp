@@ -3,7 +3,7 @@
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <!DOCTYPE html>
 <html lang="en">
-<c:set var="pageTitle" value="All Appointments — CareFirst Admin" scope="request"/>
+<c:set var="pageTitle" value="All Appointments — Javac Health Care Admin" scope="request"/>
 <c:set var="activeNav" value="appointments" scope="request"/>
 <%@ include file="/WEB-INF/views/fragments/head.jspf" %>
 <body>

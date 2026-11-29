@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="${csrfToken}">
     <meta name="context-path" content="${pageContext.request.contextPath}">
-    <title><c:out value="${pageTitle != null ? pageTitle : 'CareFirst Healthcare Clinic'}" /></title>
+    <title><c:out value="${pageTitle != null ? pageTitle : 'Javac Health Care'}" /></title>
     
     <!-- Favicon & Touch Icons -->
     <link rel="icon" href="${pageContext.request.contextPath}/assets/img/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
     <meta name="theme-color" content="#FFF9F5">
 
     <!-- Open Graph Metadata -->
-    <meta property="og:title" content="${pageTitle != null ? pageTitle : 'CareFirst Health Center — Modern Compassionate Care'}">
+    <meta property="og:title" content="${pageTitle != null ? pageTitle : 'Javac Health Care — Modern Compassionate Care'}">
     <meta property="og:description" content="Find the right doctor. Book your visit online with zero wait time.">
     <meta property="og:image" content="${pageContext.request.contextPath}/assets/img/og-card.png">
     <meta property="og:type" content="website">

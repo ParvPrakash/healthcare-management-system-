@@ -26,7 +26,7 @@ import java.util.stream.Collectors;
         urlPatterns = {"", "/home"},
         initParams = {
                 @WebInitParam(name = "defaultTagline", value = "Browse specialists, see real availability, and confirm your appointment in under a minute."),
-                @WebInitParam(name = "featuredBanner", value = "CareFirst Healthcare")
+                @WebInitParam(name = "featuredBanner", value = "Javac Health Care")
         }
 )
 public class HomeServlet extends BaseServlet {

@@ -2,7 +2,7 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html lang="en">
-<c:set var="pageTitle" value="Patient Reviews & Ratings — CareFirst Doctor" scope="request"/>
+<c:set var="pageTitle" value="Patient Reviews & Ratings — Javac Health Care Doctor" scope="request"/>
 <c:set var="activeNav" value="feedback" scope="request"/>
 <%@ include file="/WEB-INF/views/fragments/head.jspf" %>
 <body>

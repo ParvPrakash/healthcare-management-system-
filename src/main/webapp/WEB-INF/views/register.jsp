@@ -2,7 +2,7 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html lang="en">
-<c:set var="pageTitle" value="Register Patient — CareFirst Hospital &amp; Clinics" scope="request"/>
+<c:set var="pageTitle" value="Register Patient — Javac Health Care" scope="request"/>
 <%@ include file="/WEB-INF/views/fragments/head.jspf" %>
 <body class="auth-page">
 
@@ -11,16 +11,16 @@
         <div class="auth-panel-brand">
             <div>
                 <a href="${pageContext.request.contextPath}/" class="auth-brand-head">
-                    <img src="${pageContext.request.contextPath}/assets/img/logo.svg" alt="CareFirst" width="56" height="56" class="auth-brand-logo-img">
+                    <img src="${pageContext.request.contextPath}/assets/img/logo.svg" alt="Javac Health Care" width="56" height="56" class="auth-brand-logo-img">
                     <div>
-                        <div class="auth-brand-title">CareFirst</div>
+                        <div class="auth-brand-title">Javac Health Care</div>
                         <div class="auth-brand-sub">Hospital &amp; Clinics</div>
                     </div>
                 </a>
 
                 <div class="auth-brand-copy">
                     <h3>New Patient Registration</h3>
-                    <p>Create your CareFirst patient record to schedule consultations with senior specialists, manage prescriptions, and access verified hospital test reports online.</p>
+                    <p>Create your Javac Health Care patient record to schedule consultations with senior specialists, manage prescriptions, and access verified hospital test reports online.</p>
                 </div>
             </div>
 

@@ -67,10 +67,10 @@ public class EmailChannel implements NotificationChannel {
             }
         });
         MimeMessage message = new MimeMessage(session);
-        message.setFrom(new InternetAddress(from, "CareFirst Hospital"));
+        message.setFrom(new InternetAddress(from, "Javac Health Care"));
         message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(recipient));
-        message.setSubject("[CareFirst] " + subject, "UTF-8");
-        message.setText(body + "\n\n— CareFirst Hospital & Clinics", "UTF-8");
+        message.setSubject("[Javac Health Care] " + subject, "UTF-8");
+        message.setText(body + "\n\n— Javac Health Care", "UTF-8");
         Transport.send(message);
     }
 
