@@ -30,3 +30,6 @@ package-lock.json
 # AI tool workspace (not project code)
 .agents/
 __pycache__/
+
+# Local secrets
+.env

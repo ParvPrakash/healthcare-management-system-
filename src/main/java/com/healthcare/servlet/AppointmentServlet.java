@@ -172,6 +172,11 @@ public class AppointmentServlet extends BaseServlet {
         };
     }
 
+    /** 403 when the user touched an appointment that isn't theirs, else the given fallback. */
+    static int statusFor(Exception e, int fallback) {
+        return (e instanceof com.healthcare.exception.AccessDeniedException) ? HttpServletResponse.SC_FORBIDDEN : fallback;
+    }
+
     /**
      * Maps a status submitted from an appointment table to the action that performs it.
      *
@@ -194,7 +199,15 @@ public class AppointmentServlet extends BaseServlet {
                 reason = req.getParameter("reasonForVisit");
             }
 
-            int patientId = (user.getRole() == Role.PATIENT) ? user.getId() : Integer.parseInt(req.getParameter("patientId"));
+            // Patients book for themselves; only an admin may book on someone else's behalf.
+            int patientId;
+            if (user.getRole() == Role.PATIENT) {
+                patientId = user.getId();
+            } else if (user.getRole() == Role.ADMIN) {
+                patientId = Integer.parseInt(req.getParameter("patientId"));
+            } else {
+                throw new com.healthcare.exception.AccessDeniedException("Only patients and admins can book appointments");
+            }
 
             Appointment booked = appointmentService.bookAppointment(patientId, doctorId, slotId, reason, ip);
 
@@ -206,8 +219,8 @@ public class AppointmentServlet extends BaseServlet {
 
         } catch (Exception e) {
             logger.warn("Booking failed: {}", e.getMessage());
-            int statusCode = (e.getMessage().contains("booked") || e.getMessage().contains("conflict"))
-                    ? HttpServletResponse.SC_CONFLICT : HttpServletResponse.SC_BAD_REQUEST;
+            int statusCode = statusFor(e, (e.getMessage() != null && (e.getMessage().contains("booked") || e.getMessage().contains("conflict")))
+                    ? HttpServletResponse.SC_CONFLICT : HttpServletResponse.SC_BAD_REQUEST);
 
             if (isAjaxRequest(req)) {
                 sendJsonResponse(resp, statusCode, ApiResponse.error(e.getMessage()));
@@ -223,7 +236,7 @@ public class AppointmentServlet extends BaseServlet {
             int appointmentId = Integer.parseInt(req.getParameter("appointmentId"));
             int newSlotId = Integer.parseInt(req.getParameter("newSlotId"));
 
-            appointmentService.rescheduleAppointment(appointmentId, newSlotId, user.getId(), ip);
+            appointmentService.rescheduleAppointment(appointmentId, newSlotId, user, ip);
 
             if (isAjaxRequest(req)) {
                 sendJsonResponse(resp, HttpServletResponse.SC_OK, ApiResponse.success("Appointment rescheduled successfully!"));
@@ -233,7 +246,7 @@ public class AppointmentServlet extends BaseServlet {
         } catch (Exception e) {
             logger.error("Reschedule failed", e);
             if (isAjaxRequest(req)) {
-                sendJsonResponse(resp, HttpServletResponse.SC_CONFLICT, ApiResponse.error(e.getMessage()));
+                sendJsonResponse(resp, statusFor(e, HttpServletResponse.SC_CONFLICT), ApiResponse.error(e.getMessage()));
             } else {
                 redirect(req, resp, user.getDashboardPath() + "?error=" + java.net.URLEncoder.encode(e.getMessage(), "UTF-8"));
             }
@@ -249,7 +262,7 @@ public class AppointmentServlet extends BaseServlet {
                 reason = "Cancelled by " + user.getName();
             }
 
-            appointmentService.cancelAppointment(appointmentId, reason, user.getId(), ip);
+            appointmentService.cancelAppointment(appointmentId, reason, user, ip);
 
             if (isAjaxRequest(req)) {
                 sendJsonResponse(resp, HttpServletResponse.SC_OK, ApiResponse.success("Appointment cancelled"));
@@ -259,7 +272,7 @@ public class AppointmentServlet extends BaseServlet {
         } catch (Exception e) {
             logger.error("Cancellation failed", e);
             if (isAjaxRequest(req)) {
-                sendJsonResponse(resp, HttpServletResponse.SC_BAD_REQUEST, ApiResponse.error(e.getMessage()));
+                sendJsonResponse(resp, statusFor(e, HttpServletResponse.SC_BAD_REQUEST), ApiResponse.error(e.getMessage()));
             } else {
                 redirect(req, resp, user.getDashboardPath() + "?error=" + java.net.URLEncoder.encode(e.getMessage(), "UTF-8"));
             }
@@ -270,7 +283,7 @@ public class AppointmentServlet extends BaseServlet {
             throws IOException {
         try {
             int appointmentId = Integer.parseInt(req.getParameter("appointmentId"));
-            appointmentService.completeAppointment(appointmentId, user.getId(), ip);
+            appointmentService.completeAppointment(appointmentId, user, ip);
 
             if (isAjaxRequest(req)) {
                 sendJsonResponse(resp, HttpServletResponse.SC_OK, ApiResponse.success("Appointment marked as completed"));
@@ -279,7 +292,7 @@ public class AppointmentServlet extends BaseServlet {
             }
         } catch (Exception e) {
             logger.error("Error completing appointment", e);
-            sendJsonResponse(resp, HttpServletResponse.SC_BAD_REQUEST, ApiResponse.error("Failed to complete appointment"));
+            sendJsonResponse(resp, statusFor(e, HttpServletResponse.SC_BAD_REQUEST), ApiResponse.error("Failed to complete appointment"));
         }
     }
 

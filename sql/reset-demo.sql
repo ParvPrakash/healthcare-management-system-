@@ -109,7 +109,10 @@ CREATE TABLE appointments (
     CONSTRAINT fk_appointment_doctor FOREIGN KEY (doctor_id) REFERENCES doctors(id),
     CONSTRAINT fk_appointment_patient FOREIGN KEY (patient_id) REFERENCES patients(id),
     CONSTRAINT fk_appointment_slot FOREIGN KEY (slot_id) REFERENCES time_slots(id),
-    UNIQUE KEY uq_appointment_slot (slot_id),
+    -- One live appointment per slot; a cancelled one no longer holds it, so the slot can be booked again.
+    active_slot_id INT AS (IF(status = 'CANCELLED', NULL, slot_id)) STORED,
+    UNIQUE KEY uq_active_appointment_slot (active_slot_id),
+    INDEX idx_app_slot (slot_id),
     INDEX idx_app_doctor_date (doctor_id, appointment_date),
     INDEX idx_app_patient (patient_id),
     INDEX idx_app_status (status)

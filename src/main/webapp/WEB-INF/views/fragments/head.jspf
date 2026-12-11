@@ -55,6 +55,12 @@
     <!-- Chart.js CDN -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     
-    <!-- Vanilla Frontend Script -->
+    <!-- Frontend scripts: shared ui.js first, one file per feature, app.js boots them -->
+    <script defer src="${pageContext.request.contextPath}/assets/js/ui.js"></script>
+    <script defer src="${pageContext.request.contextPath}/assets/js/dashboard.js"></script>
+    <script defer src="${pageContext.request.contextPath}/assets/js/charts.js"></script>
+    <script defer src="${pageContext.request.contextPath}/assets/js/notifications.js"></script>
+    <script defer src="${pageContext.request.contextPath}/assets/js/scheduling.js"></script>
+    <script defer src="${pageContext.request.contextPath}/assets/js/landing.js"></script>
     <script defer src="${pageContext.request.contextPath}/assets/js/app.js"></script>
 </head>

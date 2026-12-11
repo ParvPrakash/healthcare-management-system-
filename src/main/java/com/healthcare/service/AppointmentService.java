@@ -4,6 +4,7 @@ import com.healthcare.concurrent.AsyncNotificationManager;
 import com.healthcare.concurrent.MetricsTracker;
 import com.healthcare.concurrent.SlotLockManager;
 import com.healthcare.dao.*;
+import com.healthcare.exception.AccessDeniedException;
 import com.healthcare.exception.AppointmentConflictException;
 import com.healthcare.exception.DatabaseException;
 import com.healthcare.exception.ResourceNotFoundException;
@@ -158,8 +159,9 @@ public class AppointmentService {
      * Reschedules an existing appointment to a new slot.
      * Uses ACID transaction across old slot, new slot, and appointment record (§4.6).
      */
-    public boolean rescheduleAppointment(int appointmentId, int newSlotId, Integer requestingUserId, String ipAddress)
-            throws AppointmentConflictException, ResourceNotFoundException, DatabaseException {
+    public boolean rescheduleAppointment(int appointmentId, int newSlotId, User actor, String ipAddress)
+            throws AppointmentConflictException, ResourceNotFoundException, AccessDeniedException, DatabaseException {
+        Integer requestingUserId = actor.getId();
 
         boolean lockAcquired = SlotLockManager.tryLock(newSlotId, 3, TimeUnit.SECONDS);
         if (!lockAcquired) {
@@ -173,6 +175,8 @@ public class AppointmentService {
             try {
                 Appointment currentApp = appointmentDao.findById(appointmentId)
                         .orElseThrow(() -> new ResourceNotFoundException("Appointment not found"));
+                requireOwner(actor, currentApp);
+                requireOpen(currentApp, "rescheduled");
 
                 // Check and lock new slot
                 Optional<TimeSlot> newSlotOpt = scheduleDao.findSlotByIdForUpdate(conn, newSlotId);
@@ -180,6 +184,9 @@ public class AppointmentService {
                     throw new AppointmentConflictException("The selected new slot is unavailable");
                 }
                 TimeSlot newSlot = newSlotOpt.get();
+                if (!Objects.equals(newSlot.getDoctorId(), currentApp.getDoctorId())) {
+                    throw new AppointmentConflictException("The new slot belongs to a different doctor");
+                }
 
                 // 1. Release old slot
                 scheduleDao.markSlotBooked(conn, currentApp.getSlotId(), false);
@@ -203,10 +210,11 @@ public class AppointmentService {
                 conn.commit();
                 return true;
 
-            } catch (SQLException | AppointmentConflictException | ResourceNotFoundException e) {
+            } catch (SQLException | AppointmentConflictException | ResourceNotFoundException | AccessDeniedException e) {
                 conn.rollback();
                 if (e instanceof AppointmentConflictException ace) throw ace;
                 if (e instanceof ResourceNotFoundException rnfe) throw rnfe;
+                if (e instanceof AccessDeniedException ade) throw ade;
                 throw new DatabaseException("Transaction rollback while rescheduling", e);
             } finally {
                 conn.setAutoCommit(true);
@@ -221,14 +229,17 @@ public class AppointmentService {
     /**
      * Cancels an appointment and frees up its time slot.
      */
-    public boolean cancelAppointment(int appointmentId, String cancelReason, Integer requestingUserId, String ipAddress)
-            throws ResourceNotFoundException, DatabaseException {
+    public boolean cancelAppointment(int appointmentId, String cancelReason, User actor, String ipAddress)
+            throws ResourceNotFoundException, AccessDeniedException, AppointmentConflictException, DatabaseException {
+        Integer requestingUserId = actor.getId();
 
         try (Connection conn = connectionSupplier.get()) {
             conn.setAutoCommit(false);
             try {
                 Appointment app = appointmentDao.findById(appointmentId)
                         .orElseThrow(() -> new ResourceNotFoundException("Appointment not found"));
+                requireOwner(actor, app);
+                requireOpen(app, "cancelled");
 
                 // 1. Free up slot
                 scheduleDao.markSlotBooked(conn, app.getSlotId(), false);
@@ -251,9 +262,11 @@ public class AppointmentService {
 
                 conn.commit();
                 return true;
-            } catch (SQLException | ResourceNotFoundException e) {
+            } catch (SQLException | ResourceNotFoundException | AccessDeniedException | AppointmentConflictException e) {
                 conn.rollback();
                 if (e instanceof ResourceNotFoundException rnfe) throw rnfe;
+                if (e instanceof AccessDeniedException ade) throw ade;
+                if (e instanceof AppointmentConflictException ace) throw ace;
                 throw new DatabaseException("Transaction rollback while cancelling", e);
             } finally {
                 conn.setAutoCommit(true);
@@ -263,13 +276,19 @@ public class AppointmentService {
         }
     }
 
-    public boolean completeAppointment(int appointmentId, Integer doctorId, String ipAddress)
-            throws ResourceNotFoundException, DatabaseException {
+    public boolean completeAppointment(int appointmentId, User actor, String ipAddress)
+            throws ResourceNotFoundException, AccessDeniedException, AppointmentConflictException, DatabaseException {
+        Integer doctorId = actor.getId();
         try (Connection conn = connectionSupplier.get()) {
             conn.setAutoCommit(false);
             try {
                 Appointment app = appointmentDao.findById(appointmentId)
                         .orElseThrow(() -> new ResourceNotFoundException("Appointment not found"));
+                // Only the treating doctor closes a consultation; not the patient, not an admin.
+                if (actor.getRole() != Role.DOCTOR || !Objects.equals(actor.getId(), app.getDoctorId())) {
+                    throw new AccessDeniedException("Only the appointment's doctor can complete it");
+                }
+                requireOpen(app, "completed");
 
                 appointmentDao.updateStatusTransactional(conn, appointmentId, AppointmentStatus.COMPLETED);
 
@@ -281,15 +300,38 @@ public class AppointmentService {
 
                 conn.commit();
                 return true;
-            } catch (SQLException | ResourceNotFoundException e) {
+            } catch (SQLException | ResourceNotFoundException | AccessDeniedException | AppointmentConflictException e) {
                 conn.rollback();
                 if (e instanceof ResourceNotFoundException rnfe) throw rnfe;
+                if (e instanceof AccessDeniedException ade) throw ade;
+                if (e instanceof AppointmentConflictException ace) throw ace;
                 throw new DatabaseException("Error completing appointment", e);
             } finally {
                 conn.setAutoCommit(true);
             }
         } catch (SQLException e) {
             throw new DatabaseException("Database error during completion", e);
+        }
+    }
+
+    /**
+     * Resource ownership: an appointment may be changed by its own patient, its own doctor, or an admin.
+     */
+    static void requireOwner(User actor, Appointment app) throws AccessDeniedException {
+        if (actor == null || actor.getRole() == null) throw new AccessDeniedException("Sign in to manage appointments");
+        boolean allowed = switch (actor.getRole()) {
+            case ADMIN -> true;
+            case PATIENT -> Objects.equals(actor.getId(), app.getPatientId());
+            case DOCTOR -> Objects.equals(actor.getId(), app.getDoctorId());
+        };
+        if (!allowed) throw new AccessDeniedException("You can only manage your own appointments");
+    }
+
+    /** A cancelled or completed appointment is closed: it can't be rescheduled, cancelled or completed again. */
+    static void requireOpen(Appointment app, String action) throws AppointmentConflictException {
+        AppointmentStatus st = app.getStatus();
+        if (st == AppointmentStatus.CANCELLED || st == AppointmentStatus.COMPLETED) {
+            throw new AppointmentConflictException("A " + st.name().toLowerCase() + " appointment can't be " + action);
         }
     }
 

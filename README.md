@@ -29,7 +29,7 @@
 6. [Project Structure Tree](#6-project-structure-tree)
 7. [System Requirements & Local Setup Guide](#7-system-requirements--local-setup-guide)
 8. [Demo Credentials & Quick Access](#8-demo-credentials--quick-access)
-9. [Database Connectivity & /db-test Verification](#9-database-connectivity---db-test-verification)
+9. [Database Connectivity & /admin/db-test Verification](#9-database-connectivity--admindb-test-verification)
 10. [Rubric to Code Mapping Table](#10-rubric-to-code-mapping-table)
 11. [Review 1 Submission Pack & Artifacts](#11-review-1-submission-pack--artifacts)
 12. [Review 2: New Features, Testing & Code Quality](#12-review-2-new-features-testing--code-quality)
@@ -50,7 +50,7 @@ CareFirst is an end-to-end, zero-framework-bloat clinical operating system that 
 - **ACID-Compliant Appointment Pipeline:** Pessimistic/optimistic concurrency control utilizing keyed Java `ReentrantLock` instances per doctor-slot.
 - **Longitudinal Electronic Health Records (EHR):** Sealed digital diagnoses, vitals monitoring (blood pressure, pulse, temperature), and prescription history.
 - **Multi-Principal RBAC:** Strict URL and session boundaries separating Administrators, Consulting Doctors, and Registered Patients.
-- **High-Throughput HikariCP Connection Pool:** Leased pooled connections with try-with-resources auto-closure, 100% parameterized `PreparedStatement` defense, and instant diagnostic benchmarking (`/db-test`).
+- **High-Throughput HikariCP Connection Pool:** Leased pooled connections with try-with-resources auto-closure, 100% parameterized `PreparedStatement` defense, and instant diagnostic benchmarking (`/admin/db-test`, admins only, off in production).
 
 ---
 
@@ -61,7 +61,7 @@ CareFirst is an end-to-end, zero-framework-bloat clinical operating system that 
 - **Operational Command Center:** Real-time throughput KPI cards (active sessions, total patients, doctors, booked appointments, completion rate).
 - **Immutable Security Audit Log:** Query and inspect sensitive administrative actions with originating IPv4/IPv6 addresses and timestamps.
 - **Dynamic Configuration & Demo Reset:** Modify system runtime parameters on-the-fly and restore factory demo data with 1 click.
-- **Live Database Diagnostics (`/db-test`):** Monitor connection latency, MySQL engine metadata, table row counts, and live CRUD latency benchmarks.
+- **Live Database Diagnostics (`/admin/db-test`, admins only):** Monitor connection latency, MySQL engine metadata, table row counts, and live CRUD latency benchmarks.
 
 ### Consulting Doctor
 - **Recurring Schedule Planner:** Define weekly practice hours (shift start/end, slot duration templates).
@@ -332,7 +332,7 @@ erDiagram
  │ │ │ ├── UserServlet.java, DoctorServlet.java, AppointmentServlet.java,
  │ │ │ ├── MedicalRecordServlet.java, ScheduleServlet.java, FeedbackServlet.java,
  │ │ │ ├── AnalyticsServlet.java, AuditServlet.java, SettingsServlet.java,
- │ │ │ ├── DbTestServlet.java (/db-test live diagnostic & benchmark),
+ │ │ │ ├── DbTestServlet.java (/admin/db-test live diagnostic & benchmark),
  │ │ │ ├── HealthServlet.java (/health uptime & ping probe), ErrorServlet.java
  │ │ ├── filter/ # Servlet Filter interceptor chain
  │ │ │ ├── package-info.java
@@ -381,7 +381,8 @@ erDiagram
  │ │ └── patient/ (dashboard, booking, appointments, records, profile)
  │ └── assets/
  │ ├── css/style.css # Warm peach CSS design system (tokens, bento grid)
- │ └── js/app.js # Client-side validation, counters & toasts
+ │ └── js/ # ui.js (shared: theme, toasts, modals), dashboard.js, charts.js,
+ │          # notifications.js, scheduling.js (slot picker), landing.js, app.js (boot)
  └── test/java/com/healthcare/ # JUnit 5 + Mockito tests (see section 12.3)
  ├── filter/ concurrent/ service/ servlet/ notification/ util/ model/
  └── dao/DaoIntegrationTest.java # MySQL integration tests (tag: integration)
@@ -405,18 +406,22 @@ git clone https://github.com/ParvPrakash/healthcare-management-system-.git
 cd healthcare-management-system-
 ```
 
-#### Step 2: Configure Database Credentials
-Copy the example configuration or edit `src/main/resources/db.properties`:
-```properties
-db.driver=com.mysql.cj.jdbc.Driver
-db.url=jdbc:mysql://localhost:3306/healthcare_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8
-db.username=root
-db.password=your_password
+#### Step 2: Create the App's Own MySQL Account
+The app never connects as `root`. Create its own account once (as a MySQL administrator); it can touch only `healthcare_db`:
+```bash
+mysql -u root -p --init-command="SET @pw='choose-a-strong-password'" < sql/create-app-user.sql
 ```
-*(Alternatively, configure environment variables `DB_USERNAME` and `DB_PASSWORD`.)*
+Then give the app its credentials through the environment (copy `.env.example` to `.env`, which git ignores):
+```bash
+cp .env.example .env          # put the same password in DB_PASSWORD
+set -a; source .env; set +a
+```
+`db.properties` holds no password; `DB_URL`, `DB_USERNAME` and `DB_PASSWORD` from the environment win. Set `APP_ENV=production` on a real deployment: `/admin/db-test` then returns 404.
 
-#### Step 3: Run the Application (Zero Manual SQL Needed)
-You do **not** need to manually execute SQL scripts. When the application starts, `DatabaseInitializer` automatically checks MySQL, creates `healthcare_db`, executes `schema.sql`, and seeds demo data idempotently:
+Database created before December 2026? Run `sql/migrate-rebook-cancelled-slots.sql` once (as an administrator) so cancelled slots can be booked again.
+
+#### Step 3: Run the Application
+Apart from the one-time account script above, you do not need to run SQL by hand. When the application starts, `DatabaseInitializer` automatically checks MySQL, creates `healthcare_db`, executes `schema.sql`, and seeds demo data idempotently:
 ```bash
 mvn compile exec:java
 ```
@@ -425,8 +430,8 @@ Once started, open your browser and navigate to:
 **[http://localhost:8080](http://localhost:8080)**
 
 #### Step 4: Verify Database Connectivity
-Visit the live diagnostic proof console:
-**[http://localhost:8080/db-test](http://localhost:8080/db-test)**
+Log in as the administrator, then visit the live diagnostic proof console (admins only; returns 404 when `APP_ENV=production`):
+**[http://localhost:8080/admin/db-test](http://localhost:8080/admin/db-test)**
 
 ---
 
@@ -436,15 +441,15 @@ All demo accounts are pre-seeded and feature **1-click auto-fill buttons** on th
 
 | Role | Email Address | Password | Key Portal Capabilities |
 | :--- | :--- | :--- | :--- |
-| **Administrator** | `admin@carefirst.com` | `Admin@123` | System settings, user registry, audit logs, clinic analytics, `/db-test` live console |
+| **Administrator** | `admin@carefirst.com` | `Admin@123` | System settings, user registry, audit logs, clinic analytics, `/admin/db-test` live console |
 | **Consulting Doctor** | `doctor.sarah@carefirst.com` | `Doctor@123` | Shift scheduler, live appointment queue, EHR diagnosis & prescription authoring |
 | **Registered Patient** | `john.doe@example.com` | `Patient@123` | Specialist catalog search, concurrency-safe live slot booking, medical chart archive |
 
 ---
 
-## 9. Database Connectivity & `/db-test` Verification
+## 9. Database Connectivity & `/admin/db-test` Verification
 
-The `/db-test` endpoint provides real-time verification of JDBC integration and HikariCP connection health:
+The `/admin/db-test` endpoint provides real-time verification of JDBC integration and HikariCP connection health:
 - **Ping Latency:** Measured in milliseconds (`0 ms` local benchmark).
 - **Engine & Driver Metadata:** Reports connected database engine (`MySQL 9.7.1`), catalog name (`healthcare_db`), and driver version (`mysql-connector-j 8.3.0`).
 - **Schema Record Counts:** Real-time row counts across all 12 tables.
@@ -467,7 +472,7 @@ This mapping details how every dimension of the **Java Web Based Rubric (33 Mark
 | :--- | :--- | :--- |
 | **1. Problem Understanding & Solution Design**<br>*(8 Marks)* | • Understanding of healthcare scheduling and EHR management<br>• Modular architectural layering<br>• Normalized relational schema (3NF)<br>• Complete documentation & diagrams | • [`com.healthcare.package-info.java`](src/main/java/com/healthcare/package-info.java)<br>• Architecture Diagram: [`docs/architecture-diagram.png`](docs/architecture-diagram.png)<br>• 3NF Schema & Seed: [`sql/schema.sql`](sql/schema.sql), [`sql/seed.sql`](sql/seed.sql)<br>• Data Dictionary: [`docs/data-dictionary.md`](docs/data-dictionary.md)<br>• ER Diagram: [`docs/er-diagram.png`](docs/er-diagram.png)<br>• Use-Case Diagram: [`docs/use-case-diagram.png`](docs/use-case-diagram.png) |
 | **2. Core Java Concepts**<br>*(10 Marks)* | • Object-Oriented Polymorphism & Inheritance<br>• Interfaces & Contracts<br>• Generics & Type-Safe Collections<br>• Domain Exception Hierarchy<br>• Multithreading & Synchronization<br>• Explicit JDBC Transaction Management | • Polymorphic Base & Derived: [`User.java`](src/main/java/com/healthcare/model/User.java), [`Doctor.java`](src/main/java/com/healthcare/model/Doctor.java), [`Patient.java`](src/main/java/com/healthcare/model/Patient.java), [`Admin.java`](src/main/java/com/healthcare/model/Admin.java)<br>• Interfaces: [`Authenticatable.java`](src/main/java/com/healthcare/model/Authenticatable.java), [`Bookable.java`](src/main/java/com/healthcare/model/Bookable.java), [`Reportable.java`](src/main/java/com/healthcare/model/Reportable.java)<br>• Generics: [`Repository.java`](src/main/java/com/healthcare/dao/Repository.java), [`RowMapper.java`](src/main/java/com/healthcare/dao/RowMapper.java), [`ApiResponse.java`](src/main/java/com/healthcare/util/ApiResponse.java)<br>• Exception Tree: [`HealthcareException.java`](src/main/java/com/healthcare/exception/HealthcareException.java), [`AppointmentConflictException.java`](src/main/java/com/healthcare/exception/AppointmentConflictException.java)<br>• Concurrency Locks: [`SlotLockManager.java`](src/main/java/com/healthcare/concurrent/SlotLockManager.java), [`ReminderScheduler.java`](src/main/java/com/healthcare/concurrent/ReminderScheduler.java)<br>• Transactions: [`AppointmentService.java`](src/main/java/com/healthcare/service/AppointmentService.java) (`setAutoCommit(false)`, `commit()`, `rollback()`) |
-| **3. Database Integration / JDBC**<br>*(8 Marks)* | • Pooled database connectivity via HikariCP<br>• Configuration via properties & env vars<br>• 100% PreparedStatement parameterization<br>• Try-with-resources resource safety<br>• Live `/db-test` diagnostic proof | • Pool Manager: [`DBConnection.java`](src/main/java/com/healthcare/util/DBConnection.java)<br>• Config: [`db.properties`](src/main/resources/db.properties), [`db.properties.example`](src/main/resources/db.properties.example)<br>• Auto-Migration: [`DatabaseInitializer.java`](src/main/java/com/healthcare/util/DatabaseInitializer.java)<br>• Parameterized DAOs: [`UserDaoImpl.java`](src/main/java/com/healthcare/dao/UserDaoImpl.java), [`AppointmentDaoImpl.java`](src/main/java/com/healthcare/dao/AppointmentDaoImpl.java), [`MedicalRecordDaoImpl.java`](src/main/java/com/healthcare/dao/MedicalRecordDaoImpl.java)<br>• Live Benchmark Endpoint: [`DbTestServlet.java`](src/main/java/com/healthcare/servlet/DbTestServlet.java), View: [`db-test.jsp`](src/main/webapp/WEB-INF/views/db-test.jsp) |
+| **3. Database Integration / JDBC**<br>*(8 Marks)* | • Pooled database connectivity via HikariCP<br>• Configuration via properties & env vars<br>• 100% PreparedStatement parameterization<br>• Try-with-resources resource safety<br>• Live `/admin/db-test` diagnostic proof | • Pool Manager: [`DBConnection.java`](src/main/java/com/healthcare/util/DBConnection.java)<br>• Config: [`db.properties`](src/main/resources/db.properties), [`db.properties.example`](src/main/resources/db.properties.example)<br>• Auto-Migration: [`DatabaseInitializer.java`](src/main/java/com/healthcare/util/DatabaseInitializer.java)<br>• Parameterized DAOs: [`UserDaoImpl.java`](src/main/java/com/healthcare/dao/UserDaoImpl.java), [`AppointmentDaoImpl.java`](src/main/java/com/healthcare/dao/AppointmentDaoImpl.java), [`MedicalRecordDaoImpl.java`](src/main/java/com/healthcare/dao/MedicalRecordDaoImpl.java)<br>• Live Benchmark Endpoint: [`DbTestServlet.java`](src/main/java/com/healthcare/servlet/DbTestServlet.java), View: [`db-test.jsp`](src/main/webapp/WEB-INF/views/db-test.jsp) |
 | **4. Servlets & Web Integration**<br>*(7 Marks)* | • Jakarta Servlet 6.0 lifecycle management<br>• Session management & security flags<br>• Interceptor filter chain<br>• Lifecycle listeners<br>• Responsive JSP 3.1 & JSTL 3.0 view templates | • Base Controller: [`BaseServlet.java`](src/main/java/com/healthcare/servlet/BaseServlet.java) (`init`, `service`, `destroy`, `validateCsrf`)<br>• Auth Controller: [`AuthServlet.java`](src/main/java/com/healthcare/servlet/AuthServlet.java) (`changeSessionId()`, BCrypt)<br>• Filter Chain: [`EncodingFilter.java`](src/main/java/com/healthcare/filter/EncodingFilter.java), [`LoggingFilter.java`](src/main/java/com/healthcare/filter/LoggingFilter.java), [`TunnelSecurityFilter.java`](src/main/java/com/healthcare/filter/TunnelSecurityFilter.java), [`AuthFilter.java`](src/main/java/com/healthcare/filter/AuthFilter.java), [`RoleFilter.java`](src/main/java/com/healthcare/filter/RoleFilter.java)<br>• Listeners: [`AppContextListener.java`](src/main/java/com/healthcare/listener/AppContextListener.java), [`AppSessionListener.java`](src/main/java/com/healthcare/listener/AppSessionListener.java)<br>• Views: [`landing.jsp`](src/main/webapp/WEB-INF/views/landing.jsp), [`admin/dashboard.jsp`](src/main/webapp/WEB-INF/views/admin/dashboard.jsp), [`doctor/dashboard.jsp`](src/main/webapp/WEB-INF/views/doctor/dashboard.jsp), [`patient/dashboard.jsp`](src/main/webapp/WEB-INF/views/patient/dashboard.jsp) |
 
 ---
@@ -505,7 +510,7 @@ All required submission deliverables are compiled and verified inside the [`docs
 | Prescription PDF sign-off | [`PdfReportGenerator.java`](src/main/java/com/healthcare/util/PdfReportGenerator.java) | Doctor sign-off + 12-character SHA-256 verification code that changes if any clinical detail changes. Only the patient, their doctor or an admin can download it. |
 | Email notifications | [`notification/`](src/main/java/com/healthcare/notification/) , [`NotificationService.java`](src/main/java/com/healthcare/service/NotificationService.java) | `NotificationChannel` interface + `EmailChannel` (Jakarta Mail). Sent on a background thread; a failing channel never breaks a booking. SMS is **not** implemented. |
 | Daily reminders without duplicates | [`ReminderService.java`](src/main/java/com/healthcare/service/ReminderService.java) | One reminder per CONFIRMED appointment per day. |
-| Revenue per Day chart | [`AnalyticsDaoImpl.java`](src/main/java/com/healthcare/dao/AnalyticsDaoImpl.java), `admin/analytics.jsp`, `app.js` | Fourth Chart.js chart on the admin analytics page. |
+| Revenue per Day chart | [`AnalyticsDaoImpl.java`](src/main/java/com/healthcare/dao/AnalyticsDaoImpl.java), `admin/analytics.jsp`, `charts.js` | Fourth Chart.js chart on the admin analytics page. |
 
 ### 12.2 Optional configuration (environment variables)
 
@@ -558,7 +563,7 @@ Unit tests use Mockito to replace DAOs, so they never touch the database. Integr
 
 To clean duplicate reminders in an existing database:
 ```bash
-mysql -u root healthcare_db < sql/cleanup-duplicate-reminders.sql
+mysql -u carefirst_app -p healthcare_db < sql/cleanup-duplicate-reminders.sql
 ```
 
 ### 12.5 Screenshots & responsive check

@@ -77,4 +77,20 @@ class AppointmentServletTest {
             return u;
         }
     }
+
+    @Test
+    @DisplayName("Touching someone else's appointment answers 403, other errors keep their code")
+    void forbiddenStatus() {
+        assertEquals(403, AppointmentServlet.statusFor(new com.healthcare.exception.AccessDeniedException("no"), 400));
+        assertEquals(409, AppointmentServlet.statusFor(new IllegalStateException("x"), 409));
+    }
+
+    @Test
+    @DisplayName("/admin/db-test is switched off when APP_ENV is production")
+    void dbTestOffInProduction() {
+        assertTrue(DbTestServlet.isProduction("production"));
+        assertTrue(DbTestServlet.isProduction("PROD"));
+        assertFalse(DbTestServlet.isProduction(null));
+        assertFalse(DbTestServlet.isProduction("development"));
+    }
 }

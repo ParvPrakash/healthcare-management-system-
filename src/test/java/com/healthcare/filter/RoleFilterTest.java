@@ -41,6 +41,7 @@ class RoleFilterTest {
     static Stream<Arguments> allowed() {
         return Stream.of(
                 Arguments.of(new Admin(), "/admin/users"),
+                Arguments.of(new Admin(), "/admin/db-test"),
                 Arguments.of(new Doctor(), "/doctor/schedule"),
                 Arguments.of(new Patient(), "/patient/booking"));
     }
@@ -48,6 +49,8 @@ class RoleFilterTest {
     static Stream<Arguments> denied() {
         return Stream.of(
                 Arguments.of(new Patient(), "/admin/users", "/patient/dashboard"),
+                Arguments.of(new Patient(), "/admin/db-test", "/patient/dashboard"),
+                Arguments.of(new Doctor(), "/admin/db-test", "/doctor/dashboard"),
                 Arguments.of(new Patient(), "/doctor/records", "/patient/dashboard"),
                 Arguments.of(new Doctor(), "/admin/audit", "/doctor/dashboard"),
                 Arguments.of(new Admin(), "/patient/booking", "/admin/dashboard"));

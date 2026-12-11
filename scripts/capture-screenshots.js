@@ -101,7 +101,7 @@ async function loginAndCapture(browser, email, password, targetUrl, roleName) {
 
   console.log('--- 4. Capturing DB Test Diagnostic Page ---');
   await page.setViewport(VIEWPORTS.desktop);
-  await page.goto(`${BASE_URL}/db-test`, { waitUntil: 'networkidle0' });
+  await page.goto(`${BASE_URL}/admin/db-test`, { waitUntil: 'networkidle0' });
   await checkHorizontalScroll(page, 'DB-Test', 'desktop');
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'db-test-desktop.png') });
 

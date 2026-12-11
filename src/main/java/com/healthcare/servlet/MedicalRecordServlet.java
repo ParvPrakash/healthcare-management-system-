@@ -8,6 +8,7 @@ import com.healthcare.service.RecordService;
 import com.healthcare.service.UserService;
 import com.healthcare.util.ApiResponse;
 import jakarta.servlet.ServletException;
+import com.healthcare.exception.AccessDeniedException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -42,8 +43,15 @@ public class MedicalRecordServlet extends BaseServlet {
                 String patientIdStr = req.getParameter("patientId");
                 if (patientIdStr != null && !patientIdStr.isEmpty()) {
                     int patientId = Integer.parseInt(patientIdStr);
+                    List<MedicalRecord> patientRecords;
+                    try {
+                        patientRecords = recordService.getPatientHistoryForDoctor(user, patientId);
+                    } catch (AccessDeniedException denied) {
+                        logger.warn("Doctor {} tried to open records of patient {} they don't treat", user.getId(), patientId);
+                        resp.sendError(HttpServletResponse.SC_FORBIDDEN, denied.getMessage());
+                        return;
+                    }
                     Patient patient = userService.getPatientById(patientId).orElse(null);
-                    List<MedicalRecord> patientRecords = recordService.getPatientHistory(patientId);
                     req.setAttribute("selectedPatient", patient);
                     req.setAttribute("patientRecords", patientRecords);
                 }
@@ -89,7 +97,6 @@ public class MedicalRecordServlet extends BaseServlet {
                 record.setAppointmentId(Integer.parseInt(appIdStr));
             }
             record.setPatientId(Integer.parseInt(patientIdStr));
-            record.setDoctorId(user.getId());
             record.setDiagnosis(diagnosis);
             record.setPrescription(prescription);
             record.setVitalsBloodPressure(bp);
@@ -98,7 +105,7 @@ public class MedicalRecordServlet extends BaseServlet {
             record.setNotes(notes);
             record.setRecordDate(LocalDate.now());
 
-            recordService.createOrUpdateRecord(record, user.getId(), ip);
+            recordService.createOrUpdateRecord(record, user, ip);
 
             if (isAjaxRequest(req)) {
                 sendJsonResponse(resp, HttpServletResponse.SC_OK, ApiResponse.success("Medical record saved successfully!"));
@@ -107,6 +114,10 @@ public class MedicalRecordServlet extends BaseServlet {
             }
         } catch (Exception e) {
             logger.error("Error saving medical record", e);
+            if (e instanceof AccessDeniedException) {
+                resp.sendError(HttpServletResponse.SC_FORBIDDEN, e.getMessage());
+                return;
+            }
             if (isAjaxRequest(req)) {
                 sendJsonResponse(resp, HttpServletResponse.SC_BAD_REQUEST, ApiResponse.error(e.getMessage()));
             } else {

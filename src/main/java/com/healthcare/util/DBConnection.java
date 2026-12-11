@@ -19,9 +19,8 @@ public final class DBConnection {
     private static final Logger logger = LoggerFactory.getLogger(DBConnection.class);
     private static HikariDataSource dataSource;
 
-    static {
-        initDataSource();
-    }
+    // The pool starts on the first getConnection(), not at class load, so code (and unit
+    // tests that mock this class) can load it without a running MySQL.
 
     private DBConnection() {}
 
@@ -49,11 +48,14 @@ public final class DBConnection {
             String username = System.getenv("DB_USERNAME");
             if (username == null || username.isEmpty()) username = System.getenv("DB_USER");
             if (username == null || username.isEmpty()) username = System.getenv("MYSQL_USER");
-            if (username == null || username.isEmpty()) username = props.getProperty("db.username", "root");
+            if (username == null || username.isEmpty()) username = props.getProperty("db.username", "carefirst_app");
 
             String password = System.getenv("DB_PASSWORD");
             if (password == null) password = System.getenv("MYSQL_PASSWORD");
             if (password == null) password = props.getProperty("db.password", "");
+            if ("root".equalsIgnoreCase(username)) {
+                logger.warn("Connecting to MySQL as root. Create the carefirst_app account (sql/create-app-user.sql) and set DB_USERNAME/DB_PASSWORD.");
+            }
 
             HikariConfig config = new HikariConfig();
             config.setDriverClassName(driver);
@@ -108,9 +110,9 @@ public final class DBConnection {
             try (InputStream in = DBConnection.class.getClassLoader().getResourceAsStream("db.properties")) {
                 if (in != null) props.load(in);
             }
-            return props.getProperty("db.username", "root");
+            return props.getProperty("db.username", "carefirst_app");
         } catch (Exception e) {
-            return "root";
+            return "carefirst_app";
         }
     }
 

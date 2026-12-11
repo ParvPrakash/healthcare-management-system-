@@ -23,11 +23,17 @@ import java.util.Map;
  * Provides live proof of database connectivity, JDBC connection pooling,
  * schema table row counts, and an end-to-end CRUD round-trip benchmark.
  * <p>
- * Accessible at {@code /db-test} and {@code /admin/db-test}.
+ * Admins only: lives under {@code /admin/}, so AuthFilter and RoleFilter guard it.
+ * Switched off entirely (404) when {@code APP_ENV=production}.
  * </p>
  */
-@WebServlet(name = "DbTestServlet", urlPatterns = {"/db-test", "/admin/db-test"})
+@WebServlet(name = "DbTestServlet", urlPatterns = {"/admin/db-test"})
 public class DbTestServlet extends BaseServlet {
+
+    /** True when the app runs as a production deployment, where diagnostics must not exist. */
+    static boolean isProduction(String appEnv) {
+        return "production".equalsIgnoreCase(appEnv) || "prod".equalsIgnoreCase(appEnv);
+    }
 
     public static class CrudStepResult {
         private final String operation;
@@ -112,6 +118,10 @@ public class DbTestServlet extends BaseServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        if (isProduction(System.getenv("APP_ENV"))) {
+            resp.sendError(HttpServletResponse.SC_NOT_FOUND);
+            return;
+        }
         DiagnosticReport report = runDiagnostics();
 
         if (isAjaxRequest(req) || "json".equalsIgnoreCase(req.getParameter("format"))) {

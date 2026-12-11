@@ -31,7 +31,7 @@
                             </a>
                         </li>
                         <li class="nav-item active">
-                            <a href="${pageContext.request.contextPath}/db-test">
+                            <a href="${pageContext.request.contextPath}/admin/db-test">
                                 <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
                                 <span>DB Diagnostics</span>
                             </a>
@@ -80,12 +80,12 @@
                         <p class="page-subtitle">Real-time connection verification, engine metadata, table counts, and complete CRUD round-trip benchmark</p>
                     </div>
                     <div class="header-actions">
-                        <form method="get" action="${pageContext.request.contextPath}/db-test" style="display:inline;">
+                        <form method="get" action="${pageContext.request.contextPath}/admin/db-test" style="display:inline;">
                             <button type="submit" class="btn btn-primary btn-sm" id="btnRerunDiagnostics">
                                 Re-run Live Test
                             </button>
                         </form>
-                        <a href="${pageContext.request.contextPath}/db-test?format=json" target="_blank" class="btn btn-secondary btn-sm">
+                        <a href="${pageContext.request.contextPath}/admin/db-test?format=json" target="_blank" class="btn btn-secondary btn-sm">
                             { } View JSON
                         </a>
                     </div>
@@ -294,6 +294,12 @@
     </div>
 
     <%@ include file="/WEB-INF/views/fragments/toast.jspf" %>
+    <script src="${pageContext.request.contextPath}/assets/js/ui.js"></script>
+    <script src="${pageContext.request.contextPath}/assets/js/dashboard.js"></script>
+    <script src="${pageContext.request.contextPath}/assets/js/charts.js"></script>
+    <script src="${pageContext.request.contextPath}/assets/js/notifications.js"></script>
+    <script src="${pageContext.request.contextPath}/assets/js/scheduling.js"></script>
+    <script src="${pageContext.request.contextPath}/assets/js/landing.js"></script>
     <script src="${pageContext.request.contextPath}/assets/js/app.js"></script>
 </body>
 </html>

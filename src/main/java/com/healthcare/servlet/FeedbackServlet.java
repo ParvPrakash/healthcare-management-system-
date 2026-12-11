@@ -21,6 +21,7 @@ import java.util.Map;
 @WebServlet(name = "FeedbackServlet", urlPatterns = {"/patient/feedback", "/doctor/feedback"})
 public class FeedbackServlet extends BaseServlet {
     private final FeedbackDao feedbackDao = new FeedbackDaoImpl();
+    private final com.healthcare.dao.AppointmentDao appointmentDao = new com.healthcare.dao.AppointmentDaoImpl();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
@@ -64,7 +65,13 @@ public class FeedbackServlet extends BaseServlet {
 
         try {
             int appointmentId = Integer.parseInt(req.getParameter("appointmentId"));
-            int doctorId = Integer.parseInt(req.getParameter("doctorId"));
+            // Feedback only on your own appointment; the doctor comes from the appointment, not the form.
+            com.healthcare.model.Appointment app = appointmentDao.findById(appointmentId).orElse(null);
+            if (app == null || !java.util.Objects.equals(app.getPatientId(), user.getId())) {
+                resp.sendError(HttpServletResponse.SC_FORBIDDEN, "You can only review your own appointments");
+                return;
+            }
+            int doctorId = app.getDoctorId();
             int rating = Integer.parseInt(req.getParameter("rating"));
             String comment = req.getParameter("comment");
 
